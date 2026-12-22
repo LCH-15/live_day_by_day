@@ -107,6 +107,8 @@ def run(scenario: Scenario) -> list[dict]:
             p.hp = clamp(p.hp - 1, 0, 100)
 
         if p.hp <= 0 or day == scenario.days:
+            if day == scenario.days and p.hp > 0:
+                p.hp = 0
             p.alive = False
             p.death_day = day
             rows.append(
@@ -122,7 +124,7 @@ def run(scenario: Scenario) -> list[dict]:
                     "food": p.food,
                     "sleep": p.sleep,
                     "comfort": p.comfort,
-                    "R": 0,
+                    "N": 0,
                     "new_face": False,
                 }
             )
@@ -208,7 +210,7 @@ def run(scenario: Scenario) -> list[dict]:
         p.mood = clamp(p.mood + mood_delta)
 
         # reputation: N includes the Pope
-        n = r + 1
+        n = r
         new_face = False
         if tavern_open and n >= 3:
             new_face = any(
@@ -248,7 +250,7 @@ def run(scenario: Scenario) -> list[dict]:
                 "food": p.food,
                 "sleep": p.sleep,
                 "comfort": p.comfort,
-                "R": r,
+                "N": r,
                 "new_face": new_face,
             }
         )
@@ -259,7 +261,7 @@ def run(scenario: Scenario) -> list[dict]:
 def show(scenario: Scenario) -> None:
     rows = run(scenario)
     print(f"\n=== {scenario.name} ===")
-    print("day event                     HP  EN  MO  REP  WEA  BEL FOOD SLEEP COM  R NEW")
+    print("day event                     HP  EN  MO  REP  WEA  BEL FOOD SLEEP COM  N NEW")
     for row in rows:
         if row["day"] in (1, 5, 10, 15, 20, 25, 30) or ":" in row["event"]:
             print(
@@ -267,7 +269,7 @@ def show(scenario: Scenario) -> None:
                 f"{row['hp']:>5.1f} {row['energy']:>3.0f} {row['mood']:>3.0f} "
                 f"{row['rep']:>4.0f} {row['wealth']:>4.0f} {row['belonging']:>4.0f} "
                 f"{row['food']:>4.0f} {row['sleep']:>5.0f} {row['comfort']:>3.0f} "
-                f"{row['R']:>3} {str(row['new_face'])[0]}"
+                f"{row['N']:>3} {str(row['new_face'])[0]}"
             )
 
 
