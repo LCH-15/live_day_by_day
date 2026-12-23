@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教皇 · 动作预览</title>
+<style>
+:root{
+  --ink:#1f2c30;
+  --muted:#7e786b;
+  --line:#ddd3c2;
+  --accent:#c2664c;
+  --gold:#c99a4e;
+  --panel:#fbf7ef;
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh;
+  color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 700px at 10% -10%, #fcf8ef 0, rgba(252,248,239,0) 62%),
+    radial-gradient(900px 600px at 100% 110%, #ebdcc7 0, rgba(235,220,199,0) 60%),
+    #efe8db;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(70,55,35,.10) .7px, transparent .9px);
+  background-size:5px 5px;mix-blend-mode:multiply;
+}
+button{font:inherit}
+.page{max-width:1180px;margin:0 auto;padding:28px 24px 34px;position:relative}
+.masthead{display:flex;justify-content:space-between;align-items:center;padding:0 6px 18px;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(194,102,76,.12)}
+.brand .slash{opacity:.3}
+.edition{font-variant-numeric:tabular-nums}
+.sheet{
+  display:grid;grid-template-columns:minmax(0,1.06fr) minmax(330px,.94fr);
+  background:var(--panel);border:1px solid var(--line);border-radius:28px;overflow:hidden;
+  box-shadow:0 32px 80px rgba(52,38,22,.10),0 1px 0 rgba(255,255,255,.9) inset;
+}
+.stage{
+  position:relative;min-height:660px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  padding:72px 28px 56px;transition:background .5s ease;
+}
+.stage[data-action="walk"]{--bg-top:#f5efe3;--bg-bottom:#e9dfcd;--glow:#f1d9a8}
+.stage[data-action="sing"]{--bg-top:#f9f0df;--bg-bottom:#efdcbc;--glow:#f2c27d}
+.stage[data-action="guitar"]{--bg-top:#f8ede5;--bg-bottom:#eed8c9;--glow:#e98f74}
+.stage{background:radial-gradient(circle at 50% 54%, var(--glow) 0, rgba(255,255,255,0) 60%),linear-gradient(152deg,var(--bg-top),var(--bg-bottom))}
+.stage::before{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.45);box-shadow:0 0 0 34px rgba(255,255,255,.08);pointer-events:none}
+.stage::after{content:"";position:absolute;left:11%;right:11%;bottom:58px;height:1px;background:linear-gradient(90deg,transparent,rgba(78,61,40,.18),transparent)}
+.halo{position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,235,.66) 0,rgba(255,250,235,0) 68%);pointer-events:none;transition:background .5s ease}
+.stage-top{position:absolute;top:24px;left:28px;right:28px;display:flex;justify-content:space-between;gap:16px;align-items:center;z-index:2;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(31,44,48,.56)}
+.stage-state{font-size:12px;letter-spacing:.02em;text-transform:none;color:rgba(31,44,48,.72);font-variant-numeric:tabular-nums}
+.stage-bottom{position:absolute;bottom:22px;left:28px;right:28px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.12em;color:rgba(31,44,48,.45);text-transform:uppercase;z-index:2}
+.panel{padding:52px 44px 38px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:700;letter-spacing:.02em}
+.lede{margin:0;font-size:15px;line-height:1.75;color:#5e5a4f}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.action-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--line);border-radius:14px;background:#fffaf1;
+  color:var(--ink);font-size:14px;padding:12px 8px;cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease;
+}
+.action-btn:hover{transform:translateY(-1px);border-color:#c7b8a2}
+.action-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fbf6ec;box-shadow:0 8px 20px rgba(31,44,48,.18)}
+.action-btn[aria-pressed="true"] .key{opacity:.55}
+.action-btn:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.key{font-size:10px;opacity:.4;font-variant-numeric:tabular-nums}
+.prop-box{width:100%;border-top:1px solid var(--line);padding-top:20px;transition:opacity .2s ease}
+.prop-box.is-disabled{opacity:.4}
+.prop-label{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:12px;letter-spacing:.02em;color:var(--muted)}
+.prop-label span:last-child{font-size:9px;letter-spacing:.14em;opacity:.65}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 15px;background:transparent;color:#5d5648;font-size:12px;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.chip:hover{border-color:#c7b8a2}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff8ed}
+.chip:disabled{cursor:not-allowed}
+.hint{font-size:12px;line-height:1.85;color:var(--muted);margin:0;letter-spacing:.01em}
+.rule{margin-top:auto;width:100%;border-top:1px solid var(--line);padding-top:18px;display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted);letter-spacing:.02em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(194,102,76,.1);flex:none}
+.foot{display:flex;justify-content:space-between;padding:18px 6px 0;font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+
+/* ---- Figma character ---- */
+#pope{display:block;width:min(70%,390px);height:auto;overflow:visible;position:relative;z-index:1;filter:drop-shadow(0 22px 20px rgba(57,40,22,.08));user-select:none}
+#pope text{user-select:none}
+#popeGuitar,#popeHeadSing,#popeHandsSing,#popeHandsGuitar,#popeHandsLantern,#popeHandsBook,#popeWalkMarks,#popeNotes{display:none}
+#pope[data-action="sing"] #popeHeadSing,
+#pope[data-action="sing"] #popeHandsSing,
+#pope[data-action="sing"] #popeNotes{display:block}
+#pope[data-action="sing"] #popeHeadFront{display:none}
+#pope[data-action="guitar"] #popeGuitar,
+#pope[data-action="guitar"] #popeHandsGuitar,
+#pope[data-action="guitar"] #popeNotes{display:block}
+#pope[data-action="walk"] #popeWalkMarks{display:block}
+#pope[data-action="walk"][data-prop="lantern"] #popeHandsLantern{display:block}
+#pope[data-action="walk"][data-prop="book"] #popeHandsBook{display:block}
+#popeShadow{fill:#1a2a2c;opacity:.12}
+#popeBody,#popeHead,#popeShadow,#popeGuitar,#popeMouthSing,#popeHandsSing .hand,#popeHandsGuitar .hand,#popeNotes .note,#popeWalkMarks .puff,#popeBook{transform-box:fill-box;transform-origin:center}
+#popeBody{transform-origin:50% 100%}
+#popeGuitar{transform-origin:50% 55%}
+#popeNotes .note{font-family:"Apple Symbols","Noto Music","Segoe UI Symbol",serif;fill:var(--accent);opacity:0;pointer-events:none}
+#popeWalkMarks .puff{animation:puff-rise .72s ease-out infinite}
+#popeWalkMarks .p2{animation-delay:.36s}
+#popeWalkMarks .dash{stroke:#B1A188;stroke-width:1.6;stroke-linecap:round;opacity:0;animation:dash-run .8s linear infinite}
+#popeWalkMarks .d2{animation-delay:.26s}
+#popeWalkMarks .d3{animation-delay:.52s}
+
+#pope[data-action="walk"] #popeFigure{animation:walk-bounce .72s cubic-bezier(.37,0,.63,1) infinite}
+#pope[data-action="walk"] #popeBody{animation:walk-body .72s ease-in-out infinite}
+#pope[data-action="walk"] #popeHead{animation:walk-head .72s ease-in-out infinite}
+#pope[data-action="walk"] #popeShadow{animation:shadow-walk .72s ease-in-out infinite}
+
+#pope[data-action="sing"] #popeFigure{animation:sing-float 3.2s ease-in-out infinite}
+#pope[data-action="sing"] #popeBody{animation:sing-body 3.2s ease-in-out infinite}
+#pope[data-action="sing"] #popeHead{animation:sing-head 2.4s ease-in-out infinite}
+#pope[data-action="sing"] #popeMouthSing{animation:sing-mouth .9s ease-in-out infinite}
+#pope[data-action="sing"] #popeHandsSing .hand-sing-left{animation:sing-hand-left 1.8s ease-in-out infinite}
+#pope[data-action="sing"] #popeHandsSing .hand-sing-right{animation:sing-hand-right 1.8s ease-in-out infinite}
+#pope[data-action="sing"] #popeShadow{animation:shadow-pulse 3.2s ease-in-out infinite}
+#pope[data-action="sing"] #popeNotes .note{animation:note-float 2.6s ease-out infinite}
+#pope[data-action="guitar"] #popeNotes .note{animation:note-float 1.8s ease-out infinite}
+
+#pope[data-action="guitar"] #popeFigure{animation:guitar-bounce .7s ease-in-out infinite}
+#pope[data-action="guitar"] #popeBody{animation:guitar-body .7s ease-in-out infinite}
+#pope[data-action="guitar"] #popeHead{animation:guitar-head .7s ease-in-out infinite}
+#pope[data-action="guitar"] #popeGuitar{animation:guitar-rock .7s ease-in-out infinite}
+#pope[data-action="guitar"] #popeHandsGuitar .hand-strum{animation:strum .35s ease-in-out infinite}
+#pope[data-action="guitar"] #popeHandsGuitar .hand-fret{animation:fret 1.4s ease-in-out infinite}
+#pope[data-action="guitar"] #popeShadow{animation:shadow-guitar .7s ease-in-out infinite}
+
+#pope[data-action="walk"][data-prop="lantern"] #popeHandsLantern{animation:hands-bob .72s ease-in-out infinite}
+#pope[data-action="walk"][data-prop="lantern"] #popeLanternSwing{animation:lantern-sway 1.5s ease-in-out infinite}
+#pope[data-action="walk"][data-prop="book"] #popeHandsBook{animation:hands-bob .72s ease-in-out infinite}
+#pope[data-action="walk"][data-prop="book"] #popeBook{animation:book-bob .9s ease-in-out infinite}
+
+@keyframes walk-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes walk-body{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes walk-head{0%,100%{transform:translateY(-1px) rotate(1.2deg)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+@keyframes shadow-walk{0%,100%{transform:scaleX(1);opacity:.12}50%{transform:scaleX(.86);opacity:.065}}
+@keyframes sing-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes sing-body{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes sing-head{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-2px)}}
+@keyframes sing-mouth{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.65)}}
+@keyframes sing-hand-left{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes sing-hand-right{0%,100%{transform:translateY(-4px) rotate(3deg)}50%{transform:translateY(2px) rotate(-3deg)}}
+@keyframes shadow-pulse{0%,100%{transform:scaleX(1);opacity:.1}50%{transform:scaleX(.95);opacity:.14}}
+@keyframes guitar-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes guitar-body{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+@keyframes guitar-head{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-2px) rotate(1.5deg)}}
+@keyframes guitar-rock{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
+@keyframes strum{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(6deg)}}
+@keyframes fret{0%,100%{transform:translateX(0)}50%{transform:translateX(-2px)}}
+@keyframes shadow-guitar{0%,100%{transform:scaleX(1);opacity:.1}50%{transform:scaleX(.9);opacity:.07}}
+@keyframes hands-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes lantern-sway{0%,100%{transform:translateX(-1.2px)}50%{transform:translateX(1.2px)}}
+@keyframes book-bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-2px) rotate(1.5deg)}}
+@keyframes note-float{0%{opacity:0;transform:translate(0,0) scale(.65) rotate(-8deg)}18%{opacity:.95}100%{opacity:0;transform:translate(var(--dx,6px),-58px) scale(1.05) rotate(8deg)}}
+@keyframes puff-rise{0%{opacity:.35;transform:translate(0,0) scale(.7)}100%{opacity:0;transform:translate(-8px,-8px) scale(1.5)}}
+@keyframes dash-run{0%{transform:translateX(12px);opacity:0}30%{opacity:.5}100%{transform:translateX(-14px);opacity:0}}
+
+@media (max-width:880px){
+  .sheet{grid-template-columns:1fr}
+  .stage{min-height:520px;padding:66px 18px 50px}
+  #pope{width:min(70%,330px)}
+  .panel{padding:34px 28px 32px}
+  h1{font-size:52px}
+  .rule{margin-top:12px}
+}
+@media (max-width:480px){
+  .page{padding:16px 12px 26px}
+  .masthead{font-size:9px;padding-bottom:12px}
+  .stage{min-height:440px;padding:58px 10px 46px}
+  #pope{width:min(76%,290px)}
+  .stage::before{width:86%}
+  .panel{padding:28px 20px 26px;gap:18px}
+  h1{font-size:46px}
+  .actions{gap:6px}
+  .action-btn{padding:11px 6px;font-size:13px}
+  .foot{font-size:9px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>过日子</span><span class="slash">/</span><span>角色动作预览</span></div>
+    <div class="edition">FIG. 01 · 2026</div>
+  </header>
+
+  <main class="sheet">
+    <section class="stage" id="stage" data-action="walk" aria-label="教皇动作预览舞台">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="stage-top">
+        <span>CHARACTER / POPE</span>
+        <span class="stage-state" id="stageState">走路 · 空手（手隐藏）</span>
+      </div>
+<svg id="pope" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 220" fill="none" role="img" aria-labelledby="popeTitle" data-action="walk" data-prop="none">
+  <title id="popeTitle">教皇 · 角色动作预览</title>
+  <defs>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFE8A8" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFE8A8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="popeChar" transform="translate(18.5 19)">
+    <ellipse id="popeShadow" cx="81" cy="184" rx="53" ry="9"/>
+        <g id="popeWalkMarks" aria-hidden="true">
+          <g class="puff p1"><ellipse cx="46" cy="191" rx="8" ry="3" fill="#B6A98F"/></g>
+          <g class="puff p2"><ellipse cx="119" cy="191" rx="7" ry="2.5" fill="#B6A98F"/></g>
+          <line class="dash d1" x1="18" y1="204" x2="32" y2="204"/>
+          <line class="dash d2" x1="68" y1="207" x2="84" y2="207"/>
+          <line class="dash d3" x1="116" y1="204" x2="140" y2="204"/>
+        </g>
+    <g id="popeFigure">
+      <g id="popeBody">
+          <path d="M162.5 72H0C0 72 0.332904 85 8.5 112.5C19.043 148 59.5 182 59.5 182H107C107 182 142.199 151 153 114.5C163.801 78 162.5 72 162.5 72Z" fill="#313131"/>
+          <path d="M102.5 72H58L61 95.5L81 128L100.5 95.5L102.5 72Z" fill="white"/>
+          <path d="M80.5 72L80.5 125" stroke-width="5" stroke="#EBEBEB"/>
+          <path d="M96 95.5C97.8166 86.5043 96 72 96 72H130L110 86.5L113.5 95.5C113.5 95.5 106.677 104.495 101.5 109.5C94.1721 116.585 80.5 128 80.5 128C80.5 128 93.424 108.256 96 95.5Z" fill="#BE0000"/>
+          <path d="M65.5 95.5C63.6834 86.5043 65.5 72 65.5 72H31.5L51 86L48 95.5C48 95.5 54.8231 104.495 60 109.5C67.3279 116.585 81 128 81 128C81 128 68.076 108.256 65.5 95.5Z" fill="#BE0000"/>
+      </g>
+      <g id="popeGuitar">
+        <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAATQ0lEQVR4nOWaeXRV1b3HP+ecO0+ZJ5IQgiCIDCIEoQ6oIIrYWhBftda2aq1P7Wqd2qrv1Sr6lq3tq12tiq1afYoyicwhMgqJZGBOGEJIyDznjrnzmd4fF2fxoSZx4fuudda665679/19v+e79++399nw/wDHT9Rf8KtfPzr/8+4JQx3MUOL5xf/IKSwceYXRaLzW5/NlOTqq7p09Ma3wrV1Ne3/yu7+74VsqwMbiTRlxRf1ZiivpR50dHb0dtXurrr8w5ZbcnPTs461+Md3laq6q9yxccM8je79VApRX7slra2kuyhte8Ozesp2vmohnTUgJR2ZMHPbAyTY/HeJIPH09XHZ+DjU1R0+W1nY+9q0RYGNxyXlWs/nP9Y3N/qr3Szf/7Orz5hXlSzmRuHrxe12pjMlOwWmMk2aTMIR6OH6iiRM9kee+FQI899wL43Lz88saa2tvcOi+m+dcOGxyrlO/8Ei3IGopoxhu6sdpFoi6O+lpPIzDZqX+UKXSF+Yv3woBAJ554vdz5k7N+dP4HCGvpc2bWh3K5pLzcrGo/UgoGInQcHAve0tL3bmOiOFAn/ivAz774m+NAHrLrpdp33fHliYrY0adS44hgChJCEoYUY2CEmJn8Sb/vg556uxz6Jj0aEkYwPBNBz4QcAfColr5p+mSKjNzbBGCEETUFSQlBroGagy5rx2/z9f04Cul9R9v+60QQJHjBYS9o/TjGzEVOdEdOQiiARAgFoB4gJC7G0UQyz7dVvwG4h1wdDXUOeKedqPgSqdm1WIOrVgMSgDUfgi7IeKnr6uN3kB4yafbnvUO2PjuNulYW8/vdtRI4uVOiW7HecyZeQGBjmbqDpQzbmQOVoeLuoa2+jaPbf+n25/VAhRv3iZ6+vpWNTacuN41ejYlnfXcNboe/+ESVuwL1QeFzIqMUNkPo4JRbIpkvPPUusr4p/s4a4fA6g0ldp/Hvaa3t/t6yWCk3+vGmJTB4RMdwU11wh9r5PyLH1hadmtFaOKNjV7jxoPN/X/7vH7OyjS4aeuOpIYTdasqK8pnfWfGDCKRKOFIhNrq6nIhGPzBGxvWtZ5pX2edAMWbt+VVHzr4dk119UXDcnII9AeYUjSN/RXl+zetWDGv2eft+jL9nVUCvPzakgKHzbx+9erVEzIzMwkGg2RmZbPn/bKa3sbGuTUtze1fts+zRoAt23fmbd2yeXUgEJg6YkQBdXV12BxOGo8cPtm2b8+sg25P01fp96yYBLfvKpvwfllpSVNT49RIOExnRydjx42jet/edltn87VflTwMgQNCJzoEvbdvSntV+USn1a44p087oI4qOJxsN+tn0v69naVTNhZvXNXU1FTgcjoRJQnJYCDo9bV37N8zZ3vt8aNfJ75BE8DtDor2ssqrDbt2PCQd2HMlgggWK0TienDm5e+237zgjrHnjuz4oj7e3bylqLGxcWVpaVmBKAo4HA4QRI4ePuwJN9Zfs6eldc/XjXNQCqGQL5gqLlv+onnVshsRRBieAyYTdHcidzYJvr/9+Rp/V/Mc4LXT9bF56/ZL1qxZvVqW5fSpU6dSV3ccRdOoqz3W23b40PwGt+drk4dBcEBnc09m9sZV21j55niSUyE3D2JxqNqNu76FFpMrqIrK0l6L4RfXtnd8pjID2LmrdM5bby1d4fF4kowmIznZOZw3fjxvL33L11K5e8FRX2DHQMU74A5I2r3rRdYtHY/FAnl5oOpQfQD/0VoaXRnH46mOhRefqDt8uva7yytueuONJS95vV6HzW7DaDASDId4b/v2YK4cvqVkAMnDAAvgXlYyw7Lr7fm4vTBxCkgS9PWitbYTEDRac533L6g+Pfm3V61aWH3o0BJXkkvq7w+gKioOh5PjtbVyQ+XuOxsD/cUDGS8MsAAmX+8dQlU5ZOWBxQy6DpEIitFOZNT5dcl5eZuprv/ctstXrPrxpk0l//J6fdIFF0wiPT0dXdc5cPCQ6j9Zf2tjoH/5QMb6AQasDuhdvtlmqq2+inAIklwgSqDpYDAiJKUjTL4sKX3uDa7Pa7t6zdr71q9f+z+xWExyOh3U1tZSMKKQXo9Xr68+dMehlpZBIQ8D6YBoLNvQeDwLsxXMlsR3ggB2G8aUJNI72rPCWXN/ATwJEK2qyRAMorMq6v/Ry/986QmjyUQsGkOWY+Tl5bJ27VpEv/eWDo976YDF+DkYsCzgfXnVZcmvPr0TUYSx48FqTdyIxcHtg5YedEXV9DGjjmC3xMTG5lHLJMm1d9pkMcli4eiRIwgIjCgcwe6KSrTWpntKT9QvHqj4TocBc4AQDc3G74WCc8BwqltdB02D9FSCP7kNbclS0dXdMQFRZJXDwXsFuchdXRjS08nNzUXTdXZXVNB6uObRkz09g04eBmgO6HmzxGpuP3kTmgrJKSAKgJ4QINiPfv31BK+by7HvXUvU5WDbtCLeLcxHVFWikQiNjU2MGjWaPo+X9oaTD5/s6Xl6IOI6EwyIA0zIP7bUlI0mLRPsdhBE0IFoBD0jA3n6DJzRGMNnz+Kp93ZgdNgodDk4duwokiSRk5PDmytWoLp7n6hvbvzjQMR0pvhaAkQefCRTHTH6QWvZ2gdpboIJUz6yvxyHYBD17ntRkpLRQyEaGxpInziRYzU1pKWlkzssl2g0StmBg0yq3tc3Kt319/IBIPVlcMYCaKPzBAzGcborZbaWnnOBIAjDxeqKyULl1hTiMRg9DhyOxI+j0UT+v/NulMlTkGSZ2hN1FG/cwISJk+hITqalpZkrZs3iWEsL55SXc2dW6pKi2mb3YBE9Hf5PAdQpE6YKNtvPBUmarocC5wnhoMHQeCwxzi1WSEqB3AJw2BNpz+dHczpR738AZUoRWjiMIAhkZ2WjqRqVFeXkDx+B1Wrl9ZUrmREI8BuzvaVeND05FIQ/jdMKoN5802zBbnlU6O68jNaTEn29CHEZrHZwJSeu5JTEU7eYIRJB1yMol1+J9v35GDIzsWgaYUCWZcKRCBdfeikbN26gtaUJ0Wpj2LGjXN/WpfXm592zsKHeM2SsP4bP1AHKrx/KF5yux8TO9ts5WClytBriGphN4HQliDtdCSGMRjAY0JOTUacUoV5yKdq0izADO7Zto7a2lrvuuouGxkYC/n7ichx3Xx+lu8txt7Rw19bNuOLBknG+8Nyhp57AJxzQv2XnVdL7O15hX2U+pdvQw1EwgGCU+ESFFw6jp6ajTf8O6siRqFOnoY8ZA7qOFdB1nazsbJ5//nnC4QjXzL2WWCyGpqnEFY3rvvtdkm12wjW1KJMnN/H6S98A9QQ+dIDv9aW3uBpOvCasW2mgtgZdTNwVAAxmcLhAENDHT0S+5cdEvnMJ4vACBElEkBUERUZTNV751yt897rrGDlyJE3NLfzh6adJTk5m/oIbaGvvICMjnTHnjmbPoUPEnnmeKVl5PuvvHrwie2zhwQ9iCR6vn2tYv/5Wsz88YXV6xiMLfvXzDYMqQNsDv70oR45vE7eX2GmqRRMT23WCBgKnJjujGW1qEeEXXkbLz6e/uxuTJGG1WjEajUiihKIq/PrBh+jq7uKx3z+O2WzG6/WxcuVyOju7+Pm/383ocwqRRAmfotD628e4uKYW8nM7haLJa2SDHrIFfRdJ+6svobFViJmcHBhz7uoZ77y+YLAEMACkaOK94p4KO51N6IKeePLaBxIJiZWdLBO77U7iefmIPh9Omw0QkCSJuro6JFFk3LhxPPvXZ1m6bBmLFj3BT396G3n5+Vwx6ypKijeSm52FwWBE0zR0QUCM9mN1t4Go59BYf7clHgaXHT0SBV8fiF6sobaUwSIPYOiZNbfQcrLu+3S3QjyCfqqKRT9lD1FKbGwIOoooEfb7sOs6uq4jCGCxWKisqOQ///M/KC8vx2qzcdH06URjcZa88TozL7+SadMuYtGiRciyjKZpgE4kEiHW74OwB9pD6BYHoEF9KygygiCgRGMECobVDqoA9v7umWLI5CToR9dJrA50PpodRDFxoSMeP0Zdbj6TR52DxWwmGosRDAa5/Y7bCYdDLFq0iLvvuReT2cyUKVMI9gdZ/MJzzJx5WeKp64n1gY6Or8+N5vWCohCNy5iD/sT/CAICOmo8Tn1aPt052as5+YWbx18LojkWPI+AN1G6fiYpCqcWNgKYLVjXvENRagpLli+norISh8OBIAiEQyFu/uEtjCgs5J8vvkjAHyAYDDH7qjlsLN5Eeloamqqi6zqiJIIo4amvJ9Dbw+YJk3hozjyqnUkIShxBiaEoMtWZo3h/ZMEjN76/Z/OgsQdEKei1EguBpiTsDx8OgY8+6yBJdPoDvPTwb3ln3Toeefhh9u/fj8Vioae3j46ODuYvuIGCwkLuv++XeNxucodlY7fbEUUxYSpBoKO1jZbmZk7W11N97XUsv+xK3u3ooFeOga7jNjjYOXwKm889/8l7K8r+MJjkAYTYxBGPmzz9v8fvRUNLuEAH4dSFyQwWO+tNVu5XBSSbnVmzZ9EfCKBpGr+67z5sNjuhUJi4LGO1Wvnni4tRFZnnFy8mHAqjahqqqmI0GthSUkL14cOkpGewuaKS3qoK/qu/n4mCjT3pOf5D2cN2h1Icj//3mjerBps8gNA7sXB+em/fO3owmMgAfFwAISGAzcEPBDMlkpHxubmoisxlM2eS5HLR3NzM/BtuJDklhXg8RkpKKiMK8olGoxhPzfiqpoGu4w/4KS4uxu0P8Pa6tUxvb+WJ/n46086JrR49+oUmi/j0sg1v9w4F8Q8FOFI0LmNMV3uN5PVnaaeW8eggflADmK1gtRNLSeMuRafK4WR4WhpyPMall85keEE+B/Yf5NKZlzNp0iTS0lIwSAYQQFVVdB0URcHn9VJRXs72Xbs4eqiauzua+am7j72549wbzh//vaeKV+weSuIfQDx/z9Hebot9Hfop8p+eCAUBJBEzGv/ITGMG4I3FSUlJo+z9Ulpb2xgzdgz/WPw87r4eXE4Xuq6fSncCsWiUfXv3snb1OyAIzL/pZu6RRG5z99HszIzWnDvqum+KPJzaEovZ7MswWT4x930IQUjUATqYNZW/ZqVRpKt4YjGys3KoKC+nq6uLoqIinly0iMqqSkwmE/FYnKNHjrBh/To6OjqYffU1fOfKKwlWVXHRyTpiOrSnJq+/c8u6iiFn/TGIACMPndh+xJ78ukEFTeCzQggCGCTQNZyaxjNZGVyia/hlmZycYZSXlyMrCqLBQHXNYZpbWigt3cX+/fs5f8JErp03j8ysTJo7OrFv28qocD9hSaQ3zTZoNf6Z4sNN0c6s5MdlW1qPoPJROkRPHDWFxD6fKIGuY1NVHk1NYrqu0urxYDEYCfi9JCcl0ePuo7SslNTUNBbeuJCxY8bg6+ul0+ene+tWxh07gqRpBGwWX1+SbVBz/JngQwGu2lfbuCst9ZdGrGgkRNAh8XZHP+UJUQQpURVadI1fOu1cbbMQkiR6O7u52OVivKxwbkEheaNHExMlvLJCi9tD1br15G5YR54cI65CyG47dteW3V/qQNNg4BP7AbNrTyw/WHjOhZO6G38TlzREDVBVULVTIpBwgcEAgoATuNdmIUuSsGZkUGi14vL0IS9dQsThxG2xElYUjB4PF1cfpLC7E4McJaZD3O44CX1Dz/hT+MyWWLHV9Fhy1ujRwzuPz1clMKgKqMrHRNATw0EygChiFUVudRqRlTj9IRU9FkGIx4gfa8UY8GOKRhFDISQ5BrEIuiKjiuBNcn7m2Oo3gc+8GHn06LHYW1bDT9xpoyoMUdB1DeKxhBO0jzshkR4RBXRNR2+oR68ox+oPQDhEUjRMV1cPIUVGQoNYDCEWBU0nbLGq4RTnNz7+4TRvhh49eqR/+6zZN0THTTkghIFIGGJRkOVPCqEDmo4WjWBKTkax2jjg8WIBrBYTRpedOoMRXVGQYhEEVUHXwG1LOvi9zbtPe05gKHHaV2NHC7NMi8aPMe/JzoWwDm43hEMJETQ1MTlqGqgqmiiB1Yaak0PHsGGEBJGIotKakYVutxNSNQQ5DrpOyGDFnZS1dShJfhFOK0DD+rfVZkXNfzg7I16SNXwHMQO0d4LPB/E4KMqHbpB0jWg4gttkJsNkYk1SKsczs5kYCTKiP4AxFkHVVFQVWlOGtXhNxmeHkOMX4rQCLNl/pLWptXVezG5/+rWM1Bt3FE54wKs7gzS0QFsb9AcSQqgqoqJi0RQmBHyMiMdY7PGyLTOLjFCQPE8v1kgQFOhyDaPJlfrUwiN7u4eS5BfhS50PWHnBFZdN6O16bmTYPcGY7oT8XEhKTpTKWmKyVOU4tWPHk95YT+bB/eBxo0ZlOh1ZHE8fvvSq+j0/HCQuXwlf+oDEq5OvMOYqym/G9HXfk6OGhhlT7JCShG6zJqrGaBTB70s4xBcgHlNpSs6lPnP4MuTY7fOOV0YGgcdXxlc+IfLG9LmpGeHw/Xm+voWZ0eBYp6hikATQVPR4nHhMxmOw0pSW29OSmvqMSVH+8m8HdpzR8dihxNc+IvPq9KtNFkW92hGNzkuKRPKNStwhi4LqNls8Mau9Mmy1vnb77uIh3eT4MvhfwS74vlvepx4AAAAASUVORK5CYII=" xlink:href="data:image/png;base64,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" width="64" height="64" preserveAspectRatio="none" transform="translate(40.6121 47.4789) scale(2.00522) rotate(3.73796)"/>
+      </g>
+      <g id="popeHead">
+        <g id="popeHeadFront">
+          <circle cx="81" cy="48" r="45" fill="#B9AA99"/>
+          <path d="M74.0843 58.9904C73.7232 59.4675 71.8008 61.7395 70.114 64.3014C69.5091 65.2201 68.8917 66.8526 68.2295 68.821C66.3182 76.2022 66.1063 78.0974 65.9775 79.2153C65.9372 79.6402 65.8953 80.2607 65.8521 80.9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#9A7F5F"/>
+          <path d="M91.1597 58.3608C91.4147 58.5944 92.1631 59.2261 92.9316 60.1153C93.9785 61.3269 95.026 63.1438 96.0548 65.0926C96.9133 66.7187 97.4061 68.2304 97.7128 69.204C98.2041 70.7635 99.2137 73.3426 99.8272 75.9014C100.126 77.7299 100.195 78.8729 100.239 79.3274C100.259 79.5676 100.271 79.8274 100.255 80.1577" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#9A7F5F"/>
+          <path d="M76.0892 75.4218C76.1434 75.4218 79.6472 75.4791 85.1405 75.5836C87.158 75.6307 87.6119 75.6659 87.9694 75.746C88.327 75.8261 88.5744 75.95 89.0963 76.3335" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+          <path d="M65.0123 41.772C64.7111 41.8504 63.5859 42.0896 61.6736 42.4011C58.6206 43.113 57.1034 43.3843 56.0954 43.481C55.7593 43.4996 55.3172 43.518 54.6575 43.4879" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+          <path d="M67.7078 46.5435C67.6497 46.5849 64.5689 47.7782 59.5958 49.6418C57.6735 50.3335 56.9722 50.5094 56.496 50.6145C56.0198 50.7197 55.7899 50.7487 55.4879 50.7787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#9A7F5F"/>
+          <path d="M89.3378 42.2126C89.8418 42.2177 92.2065 42.7435 94.1477 43.1736C96.5004 43.5219 98.3718 44.1696 100.194 44.7936C100.94 45.0352 101.324 45.1241 101.767 45.2394" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+          <path d="M87.9337 46.297C88.2402 46.4323 89.3183 47.0337 90.5585 47.3782C92.3797 47.6816 93.1401 48.2916 99.1635 50.7594C100.474 51.2632 100.754 51.3351 101.165 51.4896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#9A7F5F"/>
+        </g>
+        <g id="popeHeadSing">
+          <circle cx="81" cy="45" r="45" fill="#B9AA99"/>
+          <path d="M68.2322 43.6296C67.8711 44.1067 65.9487 46.3787 64.2619 48.9406C63.6571 49.8593 63.0396 51.4918 62.3774 53.4602C60.4661 60.8414 60.2542 62.7366 60.1254 63.8545C60.0852 64.2794 60.0432 64.8999 60 65.5392" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#9A7F5F"/>
+          <path d="M85.3076 43C85.5626 43.2336 86.311 43.8653 87.0795 44.7545C88.1264 45.9661 89.1739 47.783 90.2028 49.7318C91.0612 51.3579 91.554 52.8696 91.8607 53.8432C92.352 55.4027 93.3616 57.9819 93.9751 60.5406C94.2734 62.3691 94.3429 63.5121 94.3873 63.9666C94.4066 64.2068 94.4191 64.4666 94.4024 64.7969" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#9A7F5F"/>
+          <g id="popeMouthSing" class="mouth-sing">
+            <path d="M70.2371 60.061C70.2913 60.061 73.7951 60.1183 79.2885 60.2228C81.306 60.2699 81.7598 60.3052 82.1173 60.3852C82.4749 60.4653 82.7224 60.5892 83.2442 60.9727" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+            <path d="M69.8868 59.1853C69.9069 58.5156 70.0496 57.4826 71.0796 54.9542C71.8312 53.1093 72.4953 52.736 73.1837 52.0747C73.666 51.6114 74.3982 51.7184 76.3401 51.2107C77.9701 50.7845 80.0445 51.841 80.7737 52.1232C81.1158 52.2556 81.4378 52.4561 81.696 52.6688C82.2723 53.1436 82.7303 54.7186 83.3592 57.3041C83.4903 57.9352 83.5515 58.3404 83.5957 58.8114C83.6131 59.0163 83.6203 59.1521 83.7182 59.6404" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+          </g>
+          <path d="M63.3549 27C63.0536 27.0784 61.9285 27.3176 60.0162 27.6291C56.9632 28.341 55.446 28.6123 54.438 28.709C54.1018 28.7276 53.6597 28.7461 53 28.7159" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+          <path d="M66.0504 31.7715C65.9922 31.8129 62.9114 33.0062 57.9384 34.8698C56.0161 35.5615 55.3148 35.7374 54.8386 35.8425C54.3623 35.9477 54.1325 35.9767 53.8304 36.0067" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#9A7F5F"/>
+          <path d="M87.6804 27.4407C88.1843 27.4457 90.5491 27.9716 92.4902 28.4017C94.8429 28.75 96.7144 29.3976 98.5361 30.0217C99.2824 30.2632 99.6669 30.3521 100.11 30.4675" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+          <path d="M86.2763 31.525C86.5827 31.6603 87.6608 32.2617 88.9011 32.6062C90.7223 32.9097 91.4826 33.5196 97.506 35.9875C98.8165 36.4913 99.097 36.5631 99.508 36.7177" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#9A7F5F"/>
+        </g>
+      </g>
+        <g id="popeHandsSing">
+          <circle class="hand hand-sing-left" cx="23" cy="128" r="17" fill="#B9AA99"/>
+          <circle class="hand hand-sing-right" cx="113" cy="128" r="17" fill="#B9AA99"/>
+        </g>
+        <g id="popeHandsGuitar">
+          <circle class="hand hand-strum" cx="43.90" cy="130.21" r="17.04" fill="#B9AA99"/>
+          <circle class="hand hand-fret" cx="127.12" cy="111.16" r="17.04" fill="#B9AA99"/>
+        </g>
+        <g id="popeHandsLantern">
+          <g id="popeLanternSwing">
+            <line x1="23" y1="128" x2="23" y2="149" stroke="#6C4A2A" stroke-width="2"/>
+            <ellipse cx="23" cy="166" rx="28" ry="29" fill="url(#lanternGlow)"/>
+            <rect x="15" y="148" width="16" height="5" rx="2" fill="#8A6A3D"/>
+            <path d="M10 154 H36 L40 170 H6 Z" fill="#F1C46A" stroke="#6C4A2A" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M16 157 L17 167 M23 156 V168 M30 157 L29 167" stroke="#C98A35" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+            <circle cx="23" cy="162" r="6" fill="#FFE5A1" opacity=".75"/>
+            <rect x="9" y="170" width="28" height="5" rx="2" fill="#8A6A3D"/>
+            <line x1="23" y1="175" x2="23" y2="187" stroke="#B4503A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M19 185 L23 190 L27 185 Z" fill="#B4503A"/>
+          </g>
+          <circle class="hand" cx="23" cy="128" r="17" fill="#B9AA99"/>
+          <circle class="hand" cx="113" cy="128" r="17" fill="#B9AA99"/>
+        </g>
+        <g id="popeHandsBook">
+          <g id="popeBook">
+            <path d="M52 116 Q66 111 81 119 Q96 111 110 116 L111 143 Q96 139 81 146 Q66 139 51 143 Z" fill="#F3E7C8" stroke="#6B4D35" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M81 119 V146" stroke="#6B4D35" stroke-width="1.5"/>
+            <path d="M57 122 Q67 119 76 123 M56 128 Q67 125 76 129 M56 134 Q67 131 76 135" stroke="#B49A72" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M86 123 Q96 119 106 122 M86 129 Q96 125 106 128 M86 135 Q96 131 106 134" stroke="#B49A72" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M104 113 L106 116 L108 113 L106 110 Z" fill="#BE0000"/>
+          </g>
+          <circle class="hand" cx="43" cy="128" r="17" fill="#B9AA99"/>
+          <circle class="hand" cx="119" cy="128" r="17" fill="#B9AA99"/>
+        </g>
+    </g>
+      <g id="popeNotes" aria-hidden="true">
+        <text class="note" x="126" y="43" font-size="20" style="--dx: 8px; animation-delay: 0s;">♪</text>
+        <text class="note" x="148" y="70" font-size="16" style="--dx: 10px; animation-delay: .36s;">♫</text>
+        <text class="note" x="118" y="18" font-size="15" style="--dx: 4px; animation-delay: .72s;">♪</text>
+        <text class="note" x="156" y="25" font-size="14" style="--dx: 8px; animation-delay: 1.08s;">♪</text>
+      </g>
+  </g>
+</svg>
+      <div class="stage-bottom">
+        <span id="stageIndex">01 / 03</span>
+        <span>动作预览</span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="eyebrow">CHARACTER STUDY · 001</div>
+      <h1>教皇</h1>
+      <p class="lede">三个动作。手只在需要的时候出现。</p>
+
+      <div class="actions" role="group" aria-label="选择动作">
+        <button type="button" class="action-btn" data-action="walk" aria-pressed="true"><span class="key">1</span>走路</button>
+        <button type="button" class="action-btn" data-action="sing" aria-pressed="false"><span class="key">2</span>唱歌</button>
+        <button type="button" class="action-btn" data-action="guitar" aria-pressed="false"><span class="key">3</span>弹琴</button>
+      </div>
+
+      <div class="prop-box" id="propBox">
+        <div class="prop-label"><span>走路时的手持物</span><span>HANDS ON DEMAND</span></div>
+        <div class="chips" role="group" aria-label="走路时的手持物">
+          <button type="button" class="chip" data-prop="none" aria-pressed="true">空手</button>
+          <button type="button" class="chip" data-prop="lantern" aria-pressed="false">提灯</button>
+          <button type="button" class="chip" data-prop="book" aria-pressed="false">歌本</button>
+        </div>
+      </div>
+
+      <p class="hint">走路时，空手 → 双手隐藏；拿着物，或切到唱歌／弹琴，手才出现。</p>
+
+      <div class="rule" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="ruleText">走路 · 空手 → 双手隐藏</span>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span>《过日子》 / 教皇</span>
+    <span>FIGMA → SVG ANIMATION</span>
+  </footer>
+</div>
+<script>
+(function () {
+  var pope = document.getElementById('pope');
+  var stage = document.getElementById('stage');
+  var stageState = document.getElementById('stageState');
+  var stageIndex = document.getElementById('stageIndex');
+  var ruleText = document.getElementById('ruleText');
+  var propBox = document.getElementById('propBox');
+  var actionButtons = Array.prototype.slice.call(document.querySelectorAll('.action-btn'));
+  var propButtons = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var action = 'walk';
+  var prop = 'none';
+  var names = { walk: '走路', sing: '唱歌', guitar: '弹琴' };
+  var indexes = { walk: '01 / 03', sing: '02 / 03', guitar: '03 / 03' };
+
+  function render() {
+    pope.setAttribute('data-action', action);
+    pope.setAttribute('data-prop', prop);
+    stage.setAttribute('data-action', action);
+    stageIndex.textContent = indexes[action];
+
+    actionButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-action') === action));
+    });
+    propButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-prop') === prop));
+      button.disabled = action !== 'walk';
+    });
+    propBox.classList.toggle('is-disabled', action !== 'walk');
+    propBox.setAttribute('aria-disabled', String(action !== 'walk'));
+
+    if (action === 'walk') {
+      if (prop === 'lantern') {
+        stageState.textContent = '走路 · 提灯';
+        ruleText.textContent = '走路 · 提灯 → 双手出现';
+      } else if (prop === 'book') {
+        stageState.textContent = '走路 · 歌本';
+        ruleText.textContent = '走路 · 歌本 → 双手出现';
+      } else {
+        stageState.textContent = '走路 · 空手（手隐藏）';
+        ruleText.textContent = '走路 · 空手 → 双手隐藏';
+      }
+    } else {
+      stageState.textContent = names[action];
+      ruleText.textContent = names[action] + ' → 双手出现';
+    }
+  }
+
+  function setAction(next) {
+    action = next;
+    render();
+  }
+
+  actionButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      setAction(button.getAttribute('data-action'));
+    });
+  });
+  propButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      prop = button.getAttribute('data-prop');
+      render();
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === '1') setAction('walk');
+    if (event.key === '2') setAction('sing');
+    if (event.key === '3') setAction('guitar');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
