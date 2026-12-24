@@ -51,6 +51,8 @@ button{font:inherit}
 .stage[data-action="sing"]{--bg-top:#f9f0df;--bg-bottom:#efdcbc;--glow:#f2c27d}
 .stage[data-action="guitar"]{--bg-top:#f8ede5;--bg-bottom:#eed8c9;--glow:#e98f74}
 .stage[data-action="talk"]{--bg-top:#f5f0e5;--bg-bottom:#e7e2d4;--glow:#d8d9c6}
+.stage[data-action="buy_wine"]{--bg-top:#f7efe1;--bg-bottom:#ebdcc2;--glow:#e9c58f}
+.stage[data-action="drink"]{--bg-top:#f8ece4;--bg-bottom:#ecd2c0;--glow:#e59070}
 .stage{background:radial-gradient(circle at 50% 54%, var(--glow) 0, rgba(255,255,255,0) 60%),linear-gradient(152deg,var(--bg-top),var(--bg-bottom))}
 .stage::before{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.45);box-shadow:0 0 0 34px rgba(255,255,255,.08);pointer-events:none}
 .stage::after{content:"";position:absolute;left:11%;right:11%;bottom:58px;height:1px;background:linear-gradient(90deg,transparent,rgba(78,61,40,.18),transparent)}
@@ -62,7 +64,7 @@ button{font:inherit}
 .eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
 h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:700;letter-spacing:.02em}
 .lede{margin:0;font-size:15px;line-height:1.75;color:#5e5a4f}
-.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
 .action-btn{
   display:flex;align-items:center;justify-content:center;gap:8px;
   border:1px solid var(--line);border-radius:14px;background:#fffaf1;
@@ -74,6 +76,7 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
 .action-btn[aria-pressed="true"] .key{opacity:.55}
 .action-btn:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .key{font-size:10px;opacity:.4;font-variant-numeric:tabular-nums}
+.subnote{margin:-8px 0 0;font-size:11px;line-height:1.6;color:var(--muted);letter-spacing:.01em}
 .prop-box{width:100%;border-top:1px solid var(--line);padding-top:20px;transition:opacity .2s ease}
 .prop-box.is-disabled{opacity:.4}
 .prop-label{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:12px;letter-spacing:.02em;color:var(--muted)}
@@ -91,7 +94,7 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
 /* ---- Figma character ---- */
 #pope{display:block;width:min(70%,390px);height:auto;overflow:visible;position:relative;z-index:1;filter:drop-shadow(0 22px 20px rgba(57,40,22,.08));user-select:none}
 #pope text{user-select:none}
-#popeGuitar,#popeHeadSing,#popeHandsSing,#popeHandsGuitar,#popeHandsLantern,#popeHandsBook,#popeHandsKnife,#popeMouthTalk,#popeWalkMarks,#popeNotes{display:none}
+#popeGuitar,#popeHeadSing,#popeHandsSing,#popeHandsGuitar,#popeHandsLantern,#popeHandsBook,#popeHandsKnife,#popeHandsBuy,#popeHandsDrink,#popeDrinkBlush,#popeMouthTalk,#popeWalkMarks,#popeNotes{display:none}
 #pope[data-action="sing"] #popeHeadSing,
 #pope[data-action="sing"] #popeHandsSing,
 #pope[data-action="sing"] #popeNotes{display:block}
@@ -102,14 +105,18 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
 #pope[data-action="talk"] #popeHandsBook,
 #pope[data-action="talk"] #popeMouthTalk{display:block}
 #pope[data-action="talk"] #popeMouthFront{display:none}
+#pope[data-action="buy_wine"] #popeHandsBuy{display:block}
+#pope[data-action="drink"] #popeHandsDrink{display:block}
+#pope[data-action="drink"] #popeDrinkBlush{display:block}
 #pope[data-action="walk"] #popeWalkMarks{display:block}
 #pope[data-action="walk"][data-prop="lantern"] #popeHandsLantern{display:block}
 #pope[data-action="walk"][data-prop="book"] #popeHandsBook{display:block}
 #pope[data-action="walk"][data-prop="knife"] #popeHandsKnife{display:block}
 #popeShadow{fill:#1a2a2c;opacity:.12}
-#popeBody,#popeHead,#popeShadow,#popeGuitar,#popeMouthSing,#popeMouthTalk .mouth-talk,#popeHandsSing .hand,#popeHandsGuitar .hand,#popeNotes .note,#popeWalkMarks .puff,#popeBook{transform-box:fill-box;transform-origin:center}
+#popeBody,#popeHead,#popeShadow,#popeGuitar,#popeMouthSing,#popeMouthTalk .mouth-talk,#popeBuyCoin,#popeBuyMug,#popeHandsSing .hand,#popeHandsGuitar .hand,#popeNotes .note,#popeWalkMarks .puff,#popeBook{transform-box:fill-box;transform-origin:center}
 #popeBody{transform-origin:50% 100%}
 #popeGuitar{transform-origin:50% 55%}
+#popeDrinkMug{transform-box:fill-box;transform-origin:50% 100%}
 #popeNotes .note{font-family:"Apple Symbols","Noto Music","Segoe UI Symbol",serif;fill:var(--accent);opacity:0;pointer-events:none}
 #popeWalkMarks .puff{animation:puff-rise .72s ease-out infinite}
 #popeWalkMarks .p2{animation-delay:.36s}
@@ -148,6 +155,22 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
 #pope[data-action="talk"] #popeBook{animation:talk-book 1.6s ease-in-out infinite}
 #pope[data-action="talk"] #popeShadow{animation:shadow-pulse 3.4s ease-in-out infinite}
 
+#pope[data-action="buy_wine"] #popeFigure{animation:buy-float 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeBody{animation:buy-body 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeHead{animation:buy-head 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeBuyCoinHand{animation:buy-coin-hand 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeBuyCoin{animation:buy-coin 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeBuyMug{animation:buy-mug 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeShadow{animation:shadow-pulse 3.8s ease-in-out infinite}
+
+#pope[data-action="drink"] #popeFigure{animation:drink-float 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeBody{animation:drink-body 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeHead{animation:drink-head 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeDrinkArm{animation:drink-arm 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeDrinkMug{animation:drink-tilt 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeDrinkBlush{animation:drink-blush 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeShadow{animation:shadow-pulse 4.2s ease-in-out infinite}
+
 #pope[data-action="walk"][data-prop="lantern"] #popeHandsLantern{animation:hands-bob .72s ease-in-out infinite}
 #pope[data-action="walk"][data-prop="lantern"] #popeLanternSwing{animation:lantern-sway 1.5s ease-in-out infinite}
 #pope[data-action="walk"][data-prop="book"] #popeHandsBook{animation:hands-bob .72s ease-in-out infinite}
@@ -180,6 +203,18 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
 @keyframes talk-hands{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
 @keyframes talk-book{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
 @keyframes knife-glint{0%,80%,100%{opacity:.25}88%{opacity:1}}
+@keyframes buy-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes buy-body{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes buy-head{0%,100%{transform:rotate(0deg) translateY(0)}25%,50%{transform:rotate(1.5deg) translateY(2px)}75%,100%{transform:rotate(0deg) translateY(0)}}
+@keyframes buy-coin-hand{0%,8%,100%{transform:translateY(0)}20%,42%{transform:translateY(-10px)}50%{transform:translateY(-7px)}56%,94%{transform:translateY(0)}}
+@keyframes buy-coin{0%,6%{opacity:0;transform:translateY(6px) scale(.65) rotate(-10deg)}18%{opacity:1;transform:translateY(0) scale(1) rotate(0)}30%{opacity:1;transform:translateY(-1px) scale(1.04) rotate(4deg)}46%{opacity:1;transform:translateY(0) scale(1) rotate(0)}54%{opacity:0;transform:translateY(-12px) scale(.75) rotate(14deg)}100%{opacity:0}}
+@keyframes buy-mug{0%,48%{opacity:0;transform:translateY(6px) scale(.55)}58%{opacity:1;transform:translateY(-2px) scale(1.06)}68%,91%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(0) scale(1)}}
+@keyframes drink-float{0%,100%{transform:translateY(0)}30%,65%{transform:translateY(-2px)}}
+@keyframes drink-body{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes drink-head{0%,12%,82%,100%{transform:translateY(0) rotate(0)}30%,65%{transform:translateY(-2px) rotate(-5deg)}}
+@keyframes drink-arm{0%,15%{transform:translate(0,0)}32%,66%{transform:translate(-16px,-20px)}82%,100%{transform:translate(0,0)}}
+@keyframes drink-tilt{0%,20%{transform:rotate(0)}32%,66%{transform:rotate(-10deg)}82%,100%{transform:rotate(0)}}
+@keyframes drink-blush{0%,25%{opacity:0}45%,70%{opacity:.45}85%,100%{opacity:0}}
 @keyframes hands-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes lantern-sway{0%,100%{transform:translateX(-1.2px)}50%{transform:translateX(1.2px)}}
 @keyframes book-bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-2px) rotate(1.5deg)}}
@@ -263,6 +298,10 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
           <path d="M67.7078 46.5435C67.6497 46.5849 64.5689 47.7782 59.5958 49.6418C57.6735 50.3335 56.9722 50.5094 56.496 50.6145C56.0198 50.7197 55.7899 50.7487 55.4879 50.7787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#9A7F5F"/>
           <path d="M89.3378 42.2126C89.8418 42.2177 92.2065 42.7435 94.1477 43.1736C96.5004 43.5219 98.3718 44.1696 100.194 44.7936C100.94 45.0352 101.324 45.1241 101.767 45.2394" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
           <path d="M87.9337 46.297C88.2402 46.4323 89.3183 47.0337 90.5585 47.3782C92.3797 47.6816 93.1401 48.2916 99.1635 50.7594C100.474 51.2632 100.754 51.3351 101.165 51.4896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#9A7F5F"/>
+          <g id="popeDrinkBlush" aria-hidden="true">
+            <ellipse cx="58" cy="62" rx="7" ry="3.6" fill="#D58C75"/>
+            <ellipse cx="104" cy="62" rx="7" ry="3.6" fill="#D58C75"/>
+          </g>
           <g id="popeMouthTalk" transform="translate(5.8 19.8)">
             <g class="mouth-talk">
               <path d="M70.2371 60.061C70.2913 60.061 73.7951 60.1183 79.2885 60.2228C81.306 60.2699 81.7598 60.3052 82.1173 60.3852C82.4749 60.4653 82.7224 60.5892 83.2442 60.9727" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
@@ -328,6 +367,42 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
           <circle class="hand" cx="23" cy="128" r="17" fill="#B9AA99"/>
           <circle class="hand" cx="113" cy="128" r="17" fill="#B9AA99"/>
         </g>
+        <g id="popeHandsBuy">
+          <g id="popeBuyMug">
+            <path d="M88 96 H110 L108 122 Q98 127 89 122 Z" fill="#C88A45" stroke="#6B452C" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M88 96 Q87 89 93 90 Q96 86 100 90 Q104 86 108 90 Q113 91 110 96 Z" fill="#F7E8C9" stroke="#6B452C" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M110 102 Q122 102 121 112 Q120 122 108 120" fill="none" stroke="#6B452C" stroke-width="4" stroke-linecap="round"/>
+            <rect x="90" y="105" width="18" height="4.8" rx="2" fill="#8A5A30"/>
+            <path d="M94 116 H102" stroke="#E9BB76" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="93" cy="89" r="1.8" fill="#FFF7E5"/>
+            <circle cx="101" cy="87" r="2" fill="#FFF7E5"/>
+          </g>
+          <g id="popeBuyCoinHand">
+            <g id="popeBuyCoin">
+              <circle cx="23" cy="106" r="9" fill="#E6B550" stroke="#9C6E28" stroke-width="1.4"/>
+              <circle cx="23" cy="106" r="5.4" fill="none" stroke="#F8D98B" stroke-width="1"/>
+              <text x="23" y="110" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="700" fill="#8A5A1C">1</text>
+              <path d="M15 98 l1.2 -2.5 l1.2 2.5 l2.5 1.2 l-2.5 1.2 l-1.2 2.5 l-1.2 -2.5 l-2.5 -1.2 z" fill="#FFF3B7" opacity=".8"/>
+            </g>
+            <circle class="hand" cx="23" cy="128" r="17" fill="#B9AA99"/>
+          </g>
+          <circle class="hand" cx="117" cy="130" r="17" fill="#B9AA99"/>
+        </g>
+        <g id="popeHandsDrink">
+          <circle class="hand" cx="23" cy="128" r="17" fill="#B9AA99"/>
+          <g id="popeDrinkArm">
+            <g id="popeDrinkMug">
+              <path d="M88 96 H110 L108 122 Q98 127 89 122 Z" fill="#C88A45" stroke="#6B452C" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M88 96 Q87 89 93 90 Q96 86 100 90 Q104 86 108 90 Q113 91 110 96 Z" fill="#F7E8C9" stroke="#6B452C" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M110 102 Q122 102 121 112 Q120 122 108 120" fill="none" stroke="#6B452C" stroke-width="4" stroke-linecap="round"/>
+              <rect x="90" y="105" width="18" height="4.8" rx="2" fill="#8A5A30"/>
+              <path d="M94 116 H102" stroke="#E9BB76" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="93" cy="89" r="1.8" fill="#FFF7E5"/>
+              <circle cx="101" cy="87" r="2" fill="#FFF7E5"/>
+            </g>
+            <circle class="hand" cx="117" cy="130" r="17" fill="#B9AA99"/>
+          </g>
+        </g>
     </g>
       <g id="popeNotes" aria-hidden="true">
         <text class="note" x="126" y="43" font-size="20" style="--dx: 8px; animation-delay: 0s;">♪</text>
@@ -338,7 +413,7 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
   </g>
 </svg>
       <div class="stage-bottom">
-        <span id="stageIndex">01 / 04</span>
+        <span id="stageIndex">01 / 06</span>
         <span>动作预览</span>
       </div>
     </section>
@@ -346,14 +421,17 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
     <aside class="panel">
       <div class="eyebrow">CHARACTER STUDY · 001</div>
       <h1>教皇</h1>
-      <p class="lede">四个动作。手只在需要的时候出现。</p>
+      <p class="lede">六个动作。手只在需要的时候出现。</p>
 
       <div class="actions" role="group" aria-label="选择动作">
         <button type="button" class="action-btn" data-action="walk" aria-pressed="true"><span class="key">1</span>走路</button>
         <button type="button" class="action-btn" data-action="sing" aria-pressed="false"><span class="key">2</span>唱歌</button>
         <button type="button" class="action-btn" data-action="guitar" aria-pressed="false"><span class="key">3</span>弹琴</button>
         <button type="button" class="action-btn" data-action="talk" aria-pressed="false"><span class="key">4</span>讲话</button>
+        <button type="button" class="action-btn" data-action="buy_wine" aria-pressed="false"><span class="key">5</span>买酒</button>
+        <button type="button" class="action-btn" data-action="drink" aria-pressed="false"><span class="key">6</span>喝酒</button>
       </div>
+      <p class="subnote">买酒／喝酒是酒馆顾客动作，预览沿用教皇形象。</p>
 
       <div class="prop-box" id="propBox">
         <div class="prop-label"><span>走路时的手持物</span><span>HANDS ON DEMAND</span></div>
@@ -365,7 +443,7 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
         </div>
       </div>
 
-      <p class="hint">走路时，空手 → 双手隐藏；拿着物，或切到唱歌／弹琴／讲话，手才出现。</p>
+      <p class="hint">走路时，空手 → 双手隐藏；拿着物，或切到唱歌／弹琴／讲话／买酒／喝酒，手才出现。</p>
 
       <div class="rule" aria-live="polite">
         <span class="dot" aria-hidden="true"></span>
@@ -391,8 +469,8 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
   var propButtons = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var action = 'walk';
   var prop = 'none';
-  var names = { walk: '走路', sing: '唱歌', guitar: '弹琴', talk: '讲话' };
-  var indexes = { walk: '01 / 04', sing: '02 / 04', guitar: '03 / 04', talk: '04 / 04' };
+  var names = { walk: '走路', sing: '唱歌', guitar: '弹琴', talk: '讲话', buy_wine: '买酒', drink: '喝酒' };
+  var indexes = { walk: '01 / 06', sing: '02 / 06', guitar: '03 / 06', talk: '04 / 06', buy_wine: '05 / 06', drink: '06 / 06' };
 
   function render() {
     pope.setAttribute('data-action', action);
@@ -427,6 +505,12 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
     } else if (action === 'talk') {
       stageState.textContent = '讲话';
       ruleText.textContent = '讲话 → 歌本 / 低头 / 嘴动';
+    } else if (action === 'buy_wine') {
+      stageState.textContent = '买酒 · 酒客';
+      ruleText.textContent = '酒馆顾客 · 买酒 → 1 金币 / 人';
+    } else if (action === 'drink') {
+      stageState.textContent = '喝酒 · 酒客';
+      ruleText.textContent = '酒馆顾客 · 喝酒 → 小聚';
     } else {
       stageState.textContent = names[action];
       ruleText.textContent = names[action] + ' → 双手出现';
@@ -454,6 +538,8 @@ h1{font-family:var(--serif);font-size:64px;line-height:1;margin:0;font-weight:70
     if (event.key === '2') setAction('sing');
     if (event.key === '3') setAction('guitar');
     if (event.key === '4') setAction('talk');
+    if (event.key === '5') setAction('buy_wine');
+    if (event.key === '6') setAction('drink');
   });
 
   render();
