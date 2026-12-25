@@ -1,0 +1,169 @@
+:root{--accent:#c2664c;--gold:#c99a4e}
+/* ---- Figma character ---- */
+#pope{display:block;width:min(70%,390px);height:auto;overflow:visible;position:relative;z-index:1;filter:drop-shadow(0 22px 20px rgba(57,40,22,.08));user-select:none}
+#pope text{user-select:none}
+#popeGuitar,#popeHeadSing,#popeHandsSing,#popeHandsGuitar,#popeHandsLantern,#popeHandsBook,#popeHandsKnife,#popeHandsBuy,#popeHandsDrink,#popeDrinkBlush,#popeMouthTalk,#popeWalkMarks,#popeNotes{display:none}
+#pope[data-action="sing"] #popeHeadSing,
+#pope[data-action="sing"] #popeHandsSing,
+#pope[data-action="sing"] #popeNotes{display:block}
+#pope[data-action="sing"] #popeHeadFront{display:none}
+#pope[data-action="guitar"] #popeGuitar,
+#pope[data-action="guitar"] #popeHandsGuitar,
+#pope[data-action="guitar"] #popeNotes{display:block}
+#pope[data-action="talk"] #popeHandsBook,
+#pope[data-action="talk"] #popeMouthTalk{display:block}
+#pope[data-action="talk"] #popeMouthFront{display:none}
+#pope[data-action="buy_wine"] #popeHandsBuy{display:block}
+#pope[data-action="drink"] #popeHandsDrink{display:block}
+#pope[data-action="drink"] #popeDrinkBlush{display:block}
+#pope[data-action="walk"] #popeWalkMarks{display:block}
+#pope[data-action="walk"][data-prop="lantern"] #popeHandsLantern{display:block}
+#pope[data-action="walk"][data-prop="book"] #popeHandsBook{display:block}
+#pope[data-action="walk"][data-prop="knife"] #popeHandsKnife{display:block}
+#popeShadow{fill:#1a2a2c;opacity:.12}
+#popeBody,#popeHead,#popeShadow,#popeGuitar,#popeMouthSing,#popeMouthTalk .mouth-talk,#popeBuyCoin,#popeBuyMug,#popeHandsSing .hand,#popeHandsGuitar .hand,#popeNotes .note,#popeWalkMarks .puff,#popeBook{transform-box:fill-box;transform-origin:center}
+#popeBody{transform-origin:50% 100%}
+#popeGuitar{transform-origin:50% 55%}
+#popeDrinkMug{transform-box:fill-box;transform-origin:50% 100%}
+#popeNotes .note{font-family:"Apple Symbols","Noto Music","Segoe UI Symbol",serif;fill:var(--accent);opacity:0;pointer-events:none}
+#popeWalkMarks .puff{animation:puff-rise .72s ease-out infinite}
+#popeWalkMarks .p2{animation-delay:.36s}
+#popeWalkMarks .dash{stroke:#B1A188;stroke-width:1.6;stroke-linecap:round;opacity:0;animation:dash-run .8s linear infinite}
+#popeWalkMarks .d2{animation-delay:.26s}
+#popeWalkMarks .d3{animation-delay:.52s}
+
+#pope[data-action="walk"] #popeFigure{animation:walk-bounce .72s cubic-bezier(.37,0,.63,1) infinite}
+#pope[data-action="walk"] #popeBody{animation:walk-body .72s ease-in-out infinite}
+#pope[data-action="walk"] #popeHead{animation:walk-head .72s ease-in-out infinite}
+#pope[data-action="walk"] #popeShadow{animation:shadow-walk .72s ease-in-out infinite}
+
+#pope[data-action="sing"] #popeFigure{animation:sing-float 3.2s ease-in-out infinite}
+#pope[data-action="sing"] #popeBody{animation:sing-body 3.2s ease-in-out infinite}
+#pope[data-action="sing"] #popeHead{animation:sing-head 2.4s ease-in-out infinite}
+#pope[data-action="sing"] #popeMouthSing{animation:sing-mouth .9s ease-in-out infinite}
+#pope[data-action="sing"] #popeHandsSing .hand-sing-left{animation:sing-hand-left 1.8s ease-in-out infinite}
+#pope[data-action="sing"] #popeHandsSing .hand-sing-right{animation:sing-hand-right 1.8s ease-in-out infinite}
+#pope[data-action="sing"] #popeShadow{animation:shadow-pulse 3.2s ease-in-out infinite}
+#pope[data-action="sing"] #popeNotes .note{animation:note-float 2.6s ease-out infinite}
+#pope[data-action="guitar"] #popeNotes .note{animation:note-float 1.8s ease-out infinite}
+
+#pope[data-action="guitar"] #popeFigure{animation:guitar-bounce .7s ease-in-out infinite}
+#pope[data-action="guitar"] #popeBody{animation:guitar-body .7s ease-in-out infinite}
+#pope[data-action="guitar"] #popeHead{animation:guitar-head .7s ease-in-out infinite}
+#pope[data-action="guitar"] #popeGuitar{animation:guitar-rock .7s ease-in-out infinite}
+#pope[data-action="guitar"] #popeHandsGuitar .hand-strum{animation:strum .35s ease-in-out infinite}
+#pope[data-action="guitar"] #popeHandsGuitar .hand-fret{animation:fret 1.4s ease-in-out infinite}
+#pope[data-action="guitar"] #popeShadow{animation:shadow-guitar .7s ease-in-out infinite}
+
+#pope[data-action="talk"] #popeFigure{animation:talk-float 3.4s ease-in-out infinite}
+#pope[data-action="talk"] #popeBody{animation:talk-body 3.4s ease-in-out infinite}
+#pope[data-action="talk"] #popeHead{animation:talk-head 1.6s ease-in-out infinite}
+#pope[data-action="talk"] #popeMouthTalk .mouth-talk{animation:talk-mouth .46s ease-in-out infinite}
+#pope[data-action="talk"] #popeHandsBook{animation:talk-hands 1.6s ease-in-out infinite}
+#pope[data-action="talk"] #popeBook{animation:talk-book 1.6s ease-in-out infinite}
+#pope[data-action="talk"] #popeShadow{animation:shadow-pulse 3.4s ease-in-out infinite}
+
+#pope[data-action="buy_wine"] #popeFigure{animation:buy-float 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeBody{animation:buy-body 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeHead{animation:buy-head 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeBuyCoinHand{animation:buy-coin-hand 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeBuyCoin{animation:buy-coin 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeBuyMug{animation:buy-mug 3.8s ease-in-out infinite}
+#pope[data-action="buy_wine"] #popeShadow{animation:shadow-pulse 3.8s ease-in-out infinite}
+
+#pope[data-action="drink"] #popeFigure{animation:drink-float 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeBody{animation:drink-body 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeHead{animation:drink-head 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeDrinkArm{animation:drink-arm 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeDrinkMug{animation:drink-tilt 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeDrinkBlush{animation:drink-blush 4.2s ease-in-out infinite}
+#pope[data-action="drink"] #popeShadow{animation:shadow-pulse 4.2s ease-in-out infinite}
+
+#pope[data-action="walk"][data-prop="lantern"] #popeHandsLantern{animation:hands-bob .72s ease-in-out infinite}
+#pope[data-action="walk"][data-prop="lantern"] #popeLanternSwing{animation:lantern-sway 1.5s ease-in-out infinite}
+#pope[data-action="walk"][data-prop="book"] #popeHandsBook{animation:hands-bob .72s ease-in-out infinite}
+#pope[data-action="walk"][data-prop="book"] #popeBook{animation:book-bob .9s ease-in-out infinite}
+#pope[data-action="walk"][data-prop="knife"] #popeHandsKnife{animation:hands-bob .72s ease-in-out infinite}
+#pope[data-action="walk"][data-prop="knife"] #popeKnifeGlint{animation:knife-glint 2.6s ease-in-out infinite}
+
+@keyframes walk-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes walk-body{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes walk-head{0%,100%{transform:translateY(-1px) rotate(1.2deg)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+@keyframes shadow-walk{0%,100%{transform:scaleX(1);opacity:.12}50%{transform:scaleX(.86);opacity:.065}}
+@keyframes sing-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes sing-body{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes sing-head{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-2px)}}
+@keyframes sing-mouth{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.65)}}
+@keyframes sing-hand-left{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes sing-hand-right{0%,100%{transform:translateY(-4px) rotate(3deg)}50%{transform:translateY(2px) rotate(-3deg)}}
+@keyframes shadow-pulse{0%,100%{transform:scaleX(1);opacity:.1}50%{transform:scaleX(.95);opacity:.14}}
+@keyframes guitar-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes guitar-body{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+@keyframes guitar-head{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-2px) rotate(1.5deg)}}
+@keyframes guitar-rock{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
+@keyframes strum{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(6deg)}}
+@keyframes fret{0%,100%{transform:translateX(0)}50%{transform:translateX(-2px)}}
+@keyframes shadow-guitar{0%,100%{transform:scaleX(1);opacity:.1}50%{transform:scaleX(.9);opacity:.07}}
+@keyframes talk-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes talk-body{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes talk-head{0%,100%{transform:translateY(5px) rotate(1.2deg)}50%{transform:translateY(7px) rotate(2deg)}}
+@keyframes talk-mouth{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@keyframes talk-hands{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes talk-book{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes knife-glint{0%,80%,100%{opacity:.25}88%{opacity:1}}
+@keyframes buy-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes buy-body{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes buy-head{0%,100%{transform:rotate(0deg) translateY(0)}25%,50%{transform:rotate(1.5deg) translateY(2px)}75%,100%{transform:rotate(0deg) translateY(0)}}
+@keyframes buy-coin-hand{0%,8%,100%{transform:translateY(0)}20%,42%{transform:translateY(-10px)}50%{transform:translateY(-7px)}56%,94%{transform:translateY(0)}}
+@keyframes buy-coin{0%,6%{opacity:0;transform:translateY(6px) scale(.65) rotate(-10deg)}18%{opacity:1;transform:translateY(0) scale(1) rotate(0)}30%{opacity:1;transform:translateY(-1px) scale(1.04) rotate(4deg)}46%{opacity:1;transform:translateY(0) scale(1) rotate(0)}54%{opacity:0;transform:translateY(-12px) scale(.75) rotate(14deg)}100%{opacity:0}}
+@keyframes buy-mug{0%,48%{opacity:0;transform:translateY(6px) scale(.55)}58%{opacity:1;transform:translateY(-2px) scale(1.06)}68%,91%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(0) scale(1)}}
+@keyframes drink-float{0%,100%{transform:translateY(0)}30%,65%{transform:translateY(-2px)}}
+@keyframes drink-body{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes drink-head{0%,12%,82%,100%{transform:translateY(0) rotate(0)}30%,65%{transform:translateY(-2px) rotate(-5deg)}}
+@keyframes drink-arm{0%,15%{transform:translate(0,0)}32%,66%{transform:translate(-16px,-20px)}82%,100%{transform:translate(0,0)}}
+@keyframes drink-tilt{0%,20%{transform:rotate(0)}32%,66%{transform:rotate(-10deg)}82%,100%{transform:rotate(0)}}
+@keyframes drink-blush{0%,25%{opacity:0}45%,70%{opacity:.45}85%,100%{opacity:0}}
+@keyframes hands-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes lantern-sway{0%,100%{transform:translateX(-1.2px)}50%{transform:translateX(1.2px)}}
+@keyframes book-bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-2px) rotate(1.5deg)}}
+@keyframes note-float{0%{opacity:0;transform:translate(0,0) scale(.65) rotate(-8deg)}18%{opacity:.95}100%{opacity:0;transform:translate(var(--dx,6px),-58px) scale(1.05) rotate(8deg)}}
+@keyframes puff-rise{0%{opacity:.35;transform:translate(0,0) scale(.7)}100%{opacity:0;transform:translate(-8px,-8px) scale(1.5)}}
+@keyframes dash-run{0%{transform:translateX(12px);opacity:0}30%{opacity:.5}100%{transform:translateX(-14px);opacity:0}}
+
+
+/* ---- 小镇内联角色：只改尺寸和 idle，其他动画来自 animations/pope.html ---- */
+#pope {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  filter: drop-shadow(0 14px 12px rgba(41, 30, 20, .15));
+  pointer-events: none;
+}
+#pope[data-action="idle"] #popeFigure {
+  animation: town-idle-breathe 4.8s ease-in-out infinite;
+}
+#pope[data-action="idle"] #popeHead {
+  animation: town-idle-head 6.4s ease-in-out infinite;
+}
+#pope[data-action="idle"][data-prop="book"] #popeHandsBook {
+  display: block;
+}
+#pope[data-action="idle"][data-prop="book"] #popeBook {
+  animation: town-idle-book 4.2s ease-in-out infinite;
+}
+@keyframes town-idle-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.6px); }
+}
+@keyframes town-idle-head {
+  0%, 100% { transform: translateY(0) rotate(-.4deg); }
+  50% { transform: translateY(1.2px) rotate(.5deg); }
+}
+@keyframes town-idle-book {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-1.5px) rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pope *, #pope *::before, #pope *::after { animation: none !important; }
+}
