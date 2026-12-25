@@ -133,7 +133,7 @@
   /* ---------------- build static panels ---------------- */
 
   function buildStatCards() {
-    const order = ["energy", "mood", "hp", "reputation"];
+    const order = ["energy", "mood", "hp", "reputation", "wealth"];
     const byKey = {};
     D.report.lines.forEach(function (row) { byKey[row.key] = row; });
     const grid = $("statGrid");

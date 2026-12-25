@@ -13526,6 +13526,7 @@
       "energy": 70,
       "mood": 60,
       "reputation": 70,
+      "wealth": 30,
       "belonging": 40,
       "food": 70,
       "sleep": 70,
@@ -13536,6 +13537,7 @@
       "energy": 85,
       "mood": 65,
       "reputation": 72,
+      "wealth": 30,
       "belonging": 38,
       "food": 100.0,
       "sleep": 100.0,
@@ -13569,6 +13571,13 @@
         "before": 70,
         "after": 72,
         "note": "有效小聚 +2（有新面孔）"
+      },
+      {
+        "key": "wealth",
+        "label": "财富",
+        "before": 30,
+        "after": 30,
+        "note": "无治疗 · ±0"
       }
     ],
     "needs": [

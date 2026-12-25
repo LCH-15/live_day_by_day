@@ -406,7 +406,7 @@ def build_report() -> dict:
     这些前提不是隐藏的，它们会同时出现在报告和页面的「这一天的前提」里。
     """
     before = {
-        "hp": 60, "energy": 70, "mood": 60, "reputation": 70,
+        "hp": 60, "energy": 70, "mood": 60, "reputation": 70, "wealth": 30,
         "belonging": 40, "food": 70, "sleep": 70, "comfort": 50,
     }
     attendees = 3
@@ -469,6 +469,7 @@ def build_report() -> dict:
         "energy": after_energy,
         "mood": after_mood,
         "reputation": after_reputation,
+        "wealth": before["wealth"],
         "belonging": after_needs["belonging"],
         "food": after_needs["food"],
         "sleep": after_needs["sleep"],
@@ -487,6 +488,8 @@ def build_report() -> dict:
          "note": join_parts(mood_parts)},
         {"key": "reputation", "label": "名誉", "before": 70, "after": after["reputation"],
          "note": f"有效小聚 +{reputation_gain}（有新面孔）" if reputation_gain else "无变化"},
+        {"key": "wealth", "label": "财富", "before": 30, "after": after["wealth"],
+         "note": "无治疗 · ±0"},
     ]
     needs = [
         {"key": "belonging", "label": "归属", "before": 40, "after": after["belonging"],
@@ -607,7 +610,7 @@ def validate(day: dict) -> None:
     assert any("三位镇民" in b["summary"] for b in day["beats"])
     # 普通日的数值口径固定，防止公式改动把结算悄悄带跑
     assert day["report"]["after"] == {
-        "hp": 59.3, "energy": 85, "mood": 65, "reputation": 72,
+        "hp": 59.3, "energy": 85, "mood": 65, "reputation": 72, "wealth": 30,
         "belonging": 38, "food": 100, "sleep": 100, "comfort": 54,
     }
     assert sum(1 for f in frames if f["state"] == "walk") == 120
