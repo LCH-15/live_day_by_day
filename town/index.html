@@ -1,7 +1,7 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Lyon 的一天</title>
 <style> @media(max-width:640px){nav input{order:5;flex-basis:100%}main{margin:8px auto}header b{font-size:15px}nav{justify-content:space-between}}
 *{box-sizing:border-box;border-radius:0}body{margin:0;background:#191f25;color:#eee8d5;font:15px/1.6 monospace,sans-serif}main{width:min(1100px,96%);margin:3vh auto}header,footer,nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}b,time{color:#ffda89;font-size:19px}button,select{background:#303941;border:1px solid #596166;color:inherit;padding:6px 10px;font:inherit;cursor:pointer}button:hover{background:#485050}section{position:relative}canvas{width:100%;display:block;image-rendering:pixelated}span{position:absolute;transform:translate(-50%,-100%);background:#fff4d6;color:#282831;padding:4px 9px;border:2px solid #282831;white-space:nowrap;font-size:clamp(11px,1.5vw,16px)}span:after{content:'';position:absolute;left:48%;bottom:-6px;border:5px solid transparent;border-top-color:#fff4d6;border-bottom:0}input{flex:1;min-width:90px;accent-color:#ebbc71}article{border-block:1px solid #465054;padding:12px 0}small{color:#b6c4c6;font-size:14px}pre{white-space:pre-wrap;font:inherit;max-width:46em;margin:auto;padding:20px 0}summary{cursor:pointer} @media(max-width:600px){header,footer,nav{gap:6px}body,small{font-size:12px}button,select{padding:4px}}
-</style><main><header><b>医者的一天</b><div style="flex:1">Lyon　78 岁</div><select id=mode aria-label="情景"><option>街头遇诊</option><option>平安夜巡</option></select><button id=roll>换一天</button></header>
+#grid:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}#grid button{padding:0 0 7px}#grid canvas{margin-bottom:7px}#big{max-width:820px;margin:auto}#open{color:#ffda89}#poses nav{justify-content:center}</style><main><header><b>医者的一天</b><div style="flex:1">Lyon　78 岁</div><button id=open>动作预览</button></header><div id=daily><header><select id=mode aria-label="情景"><option>街头遇诊</option><option>平安夜巡</option></select><button id=roll>换一天</button></header>
 <section><canvas width=400 height=216></canvas><span hidden></span></section>
 <nav><time></time><button id=play>暂停</button><input id=seek type=range min=360 max=1800 aria-label="时间"><button id=speed>1×</button><button id=shot>看治疗</button><button id=next>下一段</button></nav>
 <article><div id=status></div><small id=record></small></article><footer><small id=stats></small></footer><details><summary>人物小传与交互设定</summary><pre>
@@ -43,8 +43,8 @@ Lyon 在镇上行医四十六年了。年轻时他爱穿一件黑长衫，给孩
 ## 演示范围
 
 HTML 是独立的单日脚本回放。两名临时居民用于演示轻伤、重伤、收费与回访登记，可切换平安夜巡。白天有随机访客和街头偶遇，初始精力 70，午睡后 80，出门后 65。拖动时间按事件重算。多人决策、跨日记忆及其他属性结算留给班级模拟器。原仓库的日程数据与巡唱动画不载入本版。
-</pre></details></main><script>
-const $=q=>document.querySelector(q),c=$('canvas').getContext('2d'), ink='#30313d',cream='#ffe4aa'
+</pre></details></div><div id=poses hidden><nav><b id=label></b><button id=freeze>暂停动作</button></nav><div id=grid></div><div id=focus hidden><canvas id=big width=432 height=222></canvas><nav><button id=previous>上一项</button><button id=all>全部动作</button><button id=forward>下一项</button></nav></div></div></main><script>
+const $=q=>document.querySelector(q),world=$('canvas').getContext('2d');let c=world, ink='#30313d',cream='#ffe4aa'
 function r(x,y,w,h,k){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
 function box(x,y,w,h,k){r(x-1,y-1,w+2,h+2,ink);r(x,y,w,h,k)}
 let seed
@@ -193,6 +193,63 @@ const guests=[
  ['花匠','您那盆薄荷又活了！','我才给它办过葬礼。','窗台又多了一盆薄荷。']]
 let day=Math.floor(Math.random()*4),cat=Math.random()<.5
 const patients=[[1110,143,'摊主',48,15,1],[1170,302,'学徒',14,20,0]]
+
+// Side-view sprite in local pixel coordinates. Mirror the full pose for left-facing movement.
+function strokePx(points,w,color){
+ for(let i=1;i<points.length;i++){
+  const [a,b]=points[i-1],[x,y]=points[i],n=Math.max(1,Math.ceil(Math.max(Math.abs(x-a),Math.abs(y-b))))
+  for(let j=0;j<=n;j++)r(a+(x-a)*j/n-w/2,b+(y-b)*j/n-w/2,w,w,color)
+ }
+}
+function pose(kind,p){
+ const skin='#edab76',coat='#424052',hair='#fff2d2',walk=kind==='walk',surprise=kind==='meet'&&p>.16,listen=kind==='listen'
+ const a=p*Math.PI*2,lean=listen?3:0,bob=walk?Math.round(2*Math.abs(Math.sin(a))):0
+ r(-15,-1,34,2,'#ba875c')
+ for(let sign of [-1,1]){
+  let lift=walk?Math.max(0,sign*Math.sin(a)):0,foot=walk?Math.round(-sign*8*Math.cos(a)):sign*5
+  let knee=3+Math.round(lift*9+foot*.4),height=-3-Math.round(lift*7)
+  let leg=[[sign*3,-15-bob],[knee,-9-lift*5],[foot,height]]
+  strokePx(leg,6,ink);strokePx(leg,3,sign>0?'#736369':'#564957');box(foot-2,height,8,3,'#754734')
+ }
+ c.save();c.translate(0,-bob)
+ box(-10,-24,20,10,coat);box(-8,-30,18,10,coat);box(-5,-33,16,8,coat)
+ r(-7,-27,17,10,coat);r(-9,-17,20,2,'#68617a');r(-6,-30,3,13,'#705446')
+ if(walk){box(-13,-21,9,8,'#a55d36');r(-10,-20,2,6,cream);r(-12,-18,6,2,cream)}
+ // Far elbow and palm on the other side of the waist.
+ if(!listen){strokePx([[8,-28],[16,-23],[10,-19]],6,ink);strokePx([[8,-28],[16,-23],[10,-19]],4,'#665b71');box(9,-21,4,4,skin)}
+ c.save();c.translate(lean,surprise?-3:0)
+ box(1,-42,19,15,hair);box(5,-45,12,4,hair);r(3,-41,15,6,hair)
+ box(8,-38,14,12,skin);r(7,-40,10,4,hair);r(5,-37,5,8,hair)
+ box(6,-34,4,5,skin);r(10,-28,13,6,hair);r(12,-22,8,2,hair)
+ r(21,-32,4,3,skin);r(11,-31,3,2,'#d57559')
+ if(surprise){
+  for(let x of [12,19]){box(x,-38,5,6,'#fff');r(x+(p<.23?1:3),-36,2,4,ink);r(x,-41,5,1,ink)}
+  box(15,-29,9,p<.25?5:9,'#5d2536');r(17,p<.25?-26:-22,6,2,'#ef806f');r(16,-29,7,2,'#fff')
+  r(29,-47,3,8,'#c73d32');r(29,-37,3,3,'#c73d32')
+ }else{r(15,-37,6,2,hair);r(19,-35,2,3,ink);r(17,-28,5,1,ink)}
+ c.restore()
+ if(listen){
+  const tx=44+Math.round(3*Math.sin(a*2)),ty=-24+Math.round(4*Math.cos(a*2))
+  strokePx([[11,-32],[14,-20],[21,-12],[30,-10],[36,ty+5],[tx,ty]],3,ink)
+  strokePx([[11,-32],[14,-20],[21,-12],[30,-10],[36,ty+5],[tx,ty]],1,'#6ab7b6')
+  for(let arm of [[[7,-24],[24,-18],[tx-4,ty]], [[-3,-28],[-1,-21],[10,-32]]]){
+   strokePx(arm,6,ink);strokePx(arm,4,'#59576b');let [x,y]=arm[2];box(x-2,y-2,5,5,skin)
+  }
+  box(tx-1,ty-3,4,7,'#a1cacc');r(tx,ty-1,2,3,ink)
+ }else{
+  let arm=[[-4,-28],[-14,-24],[-5,-19]]
+  strokePx(arm,7,ink);strokePx(arm,5,'#57536a');box(-7,-21,6,4,skin)
+ }
+ c.restore()
+}
+function closeup(kind,p,flip=false){
+ box(91,54,218,111,'#fbe2ad');r(92,137,216,27,'#cea36c')
+ c.save();c.translate(200,149);c.scale(flip?-1.75:1.75,1.75)
+ if(kind!=='walk'){c.translate(kind==='meet'?-40:-28,0);inside=true;actor(kind==='meet'?82:53,0,1,0,2.65)}
+ else c.translate(-5,0)
+ pose(kind,p)
+ c.restore()
+}
 function schedule(){
  const d=guests[day]
  return [
@@ -213,6 +270,7 @@ function schedule(){
  [1080,'street','夜巡 · 从诊所出发','沿着老路，走一圈。',4],
  ...(quiet?[]:patients.flatMap(([m,x,name,hp,g,fee])=>[
  [m-6,'meet','发现伤者 · '+name,fee?['明早还得出摊呢。','我替你看摊，坐下吧。']:['我身上没带钱。','钱的事先放放。'],4],
+ [m-3,'listen','听诊 · '+name,'深呼吸，再来一次。',4],
  [m,'heal','现场治疗 · '+name,'',5.5],
  [m+10,'after','治疗结束 · '+name,fee?'好了，试着动一动。':'明天我再来看你。',3],
  [m+17,'street','继续巡诊','',3]])),
@@ -255,10 +313,14 @@ function frame(){
    actor(h,92,fee?1:2,0,1)
    if(t<a){r(h-1,69,2,4,'#ff6248');r(h-1,74,2,1,'#ff6248');if(k==='meet'&&p<.5)sx=h}
   }
-  if(k==='heal'){
+  if(k==='meet'||k==='listen'){
+   closeup(k,p);bubble(200,51,msg)
+  }else if(k==='heal'){
    let [,,,hp,gain,fee]=events.find(e=>e[0]===m)
    treatment({hp,gain,fee},p)
-  }else{actor(x,y,0,['meet','after','fun','visit'].includes(k)?0:step,1);bubble(sx,y-20,msg)}
+  }else{if(['after','fun','visit'].includes(k))actor(x,y,0,0,1)
+   else{c.save();c.translate(x,y);c.scale(k==='back'||t>=1230?-.5:.5,.5);pose('walk',p*seconds/1.4);c.restore()}
+   bubble(sx,y-26,msg)}
  }
  let clock=Math.floor(t)%1440
  $('time').textContent=(t>=1440?'次日 ':'')+String(Math.floor(clock/60)).padStart(2,'0')+':'+String(clock%60).padStart(2,'0')
@@ -279,7 +341,7 @@ $('#shot').onclick=()=>{quiet=false;$('#mode').selectedIndex=0;jump(t>=1110&&t<1
 $('#next').onclick=()=>jump(schedule().find(a=>a[0]>t)?.[0]||360,false)
 function tick(now){
  const dt=Math.min(.15,(now-last)/1000);last=now
- if(!run||document.hidden)return
+ if(preview||!run||document.hidden)return
  const list=schedule(),i=list.filter(a=>a[0]<=t).length-1,[m,k,,,duration]=list[i],end=list[i+1]?.[0]||1800
  t=Math.min(end,t+(end-m)*dt*(k==='heal'?1:v)/duration)
  if(t>=1800)run=false
@@ -287,4 +349,46 @@ function tick(now){
 }
 frame()
 setInterval(()=>tick(performance.now()),33)
+
+const names=['扶腰行走','发现伤者','听诊','打针','吃饭','睡觉']
+let preview=false,chosen=-1,clockMs=0,frozen=false
+const surface=document.createElement('canvas')
+surface.width=400;surface.height=216
+function sample(target,i){
+ c=surface.getContext('2d')
+ r(0,0,400,216,'#fbe2ad')
+ const cycle=[1400,2400,3100,5500,3000,4000][i],p=clockMs%cycle/cycle
+ if(i<3)closeup(['walk','meet','listen'][i],p,i<2&&Math.floor(clockMs/cycle)%2===1)
+ else if(i===3)treatment({hp:48,gain:15,fee:1},p)
+ else indoor(i===4?'eat':'sleep',p,'')
+ const out=target.getContext('2d')
+ out.imageSmoothingEnabled=false
+ out.drawImage(surface,...(i<4?[92,54,216,111]:i===4?[122,82,156,80]:[0,62,216,111]),0,0,432,222)
+ c=world
+}
+function gallery(){
+ if(chosen<0)tiles.forEach((el,i)=>sample(el,i))
+ else sample($('#big'),chosen)
+}
+function choose(i){
+ chosen=i;clockMs=0;$('#grid').hidden=i>=0;$('#focus').hidden=i<0
+ $('#label').textContent=names[i]||'全部动作';gallery()
+}
+const tiles=names.map((name,i)=>{
+ let button=document.createElement('button'),tile=document.createElement('canvas')
+ tile.width=432;tile.height=222;button.append(tile,name);button.onclick=()=>choose(i);$('#grid').append(button);return tile
+})
+function toggle(){
+ preview=!preview;$('#daily').hidden=preview;$('#poses').hidden=!preview
+ $('#open').textContent=preview?'返回小镇':'动作预览'
+ if(preview)choose(-1)
+ else{last=performance.now();frame()}
+}
+$('#open').onclick=toggle
+$('#all').onclick=()=>choose(-1)
+$('#freeze').onclick=()=>{frozen=!frozen;$('#freeze').textContent=frozen?'继续':'暂停动作'}
+$('#previous').onclick=()=>choose((chosen+5)%6)
+$('#forward').onclick=()=>choose((chosen+1)%6)
+if(location.hash==='#actions')toggle()
+setInterval(()=>{if(preview&&!document.hidden&&!frozen){clockMs+=50;gallery()}},50)
 </script></html>
