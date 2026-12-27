@@ -79,21 +79,32 @@ for(let [w,h,k] of [[42,26,ink],[38,24,'#c5b69a'],[32,18,'#508a99'],[21,10,'#8fd
 r(198,113,4,19,'#ab9382');r(191,116,18,4,cream);r(199,109,2,7,'#a5e2ed')
 let d=Math.max(0,Math.min(1,(t-1030)/180));r(0,0,400,216,'rgba(28,29,72,'+d*.55+')')
 for(let x of [74,176,274,327])for(let y of [79,159]){r(x,y-14,2,14,ink);box(x-2,y-18,6,7,cream);if(d){let g=c.createRadialGradient(x,y-14,1,x,y-14,23);g.addColorStop(0,'rgba(255,193,88,'+d*.7+')');g.addColorStop(1,'#ffcc5500');r(x-23,y-37,46,46,g)}}}
-function person(x,y,n,step,heal){
- const colors={k:'#211f30',h:n?'#583b34':'#ece3cb',f:'#ffbe87',b:n===1?'#c65b3e':n?'#49828f':'#383544',s:'#a06b3f'}
- r(x-6,y-1,13,2,'#34263766')
- const rows=['...kkkkk...','..khhhhhk..','.khhhhhhhk.','.khhfffffk.','.khfkffkfk.','..kffffffk.',n?'..kkfffkk..':'..khhhhhk..','..kbbhbbk..','.kbbbsbbbk.','.kfbbsbbfk.','..ksssssbk.','..kbbbbbk..','.kbbbbbbbk.','.kkkkkkkkk.',step?'..kk...kk..':'...kk.kk...']
- rows.forEach((line,j)=>[...line].forEach((a,i)=>{if(colors[a])r(x+i-5+(heal&&j<7?2:0),y+j-15+(heal?2:0),1,1,colors[a])}))
- if(!n&&!inside){
-  box(x-9,y-6,7,6,'#935539');r(x-6,y-5,1,4,cream);r(x-7,y-4,3,1,cream)
-  if(heal){r(x+4,y-6-step,7,2,cream);r(x+10,y-8-step,3,5,cream)}
-  else{r(x+5,y-7,1,4,ink);box(x+4,y-4,3,3,'#ffd367')}
- }
-}
-
 let inside=false
+
+function resident(n,side=false){
+ const skin='#edab76',shirt=n===1?'#b55e42':'#487788'
+ for(let x of [-7,2]){box(x,-14,5,11,'#514961');box(x,-3,7,3,'#754734')}
+ box(-9,-26,18,14,shirt);r(-8,-15,16,2,'#844f48')
+ if(side){box(-11,-17,11,6,'#514961');box(5,-25,5,10,shirt);box(6,-17,4,4,skin)}
+ else for(let x of [-12,8]){box(x,-24,4,9,shirt);box(x,-17,4,4,skin)}
+ box(-10,-42,20,16,'#533637');box(-6,-45,13,4,'#533637');r(-8,-42,14,4,'#704739')
+ box(side?-3:-8,-37,17,11,skin);r(-10,-39,side?10:3,10,'#533637')
+ for(let x of side?[10]:[-5,4]){r(x,-34,2,3,ink);r(x-2,-30,3,2,'#cf7359')}
+ if(side)r(13,-32,3,3,skin)
+ r(side?10:-2,-28,4,1,ink)
+}
 function actor(x,y,n,step=0,scale=2){
- c.save();c.translate(x,y);c.scale(scale,scale);person(0,0,n,step,false);c.restore()
+ c.save();c.translate(x,y);c.scale(scale*.36,scale*.36)
+ if(n)resident(n);else pose('idle',0)
+ c.restore()
+}
+function treatment(e,p){
+ closeup('inject',p,false,e)
+ const hp=e.hp+Math.round(e.gain*Math.min(1,p/.94))
+ box(195,65,49,5,'#834e41');r(196,66,Math.round(hp*.47),3,'#76b871')
+ c.fillStyle=ink;c.font='bold 8px monospace';c.fillText('HP '+hp,199,63)
+ for(let i=0;i<2;i++){let y=128-36*((p*2+i*.5)%1),x=287+i*10;r(x,y,8,2,'#549451');r(x+3,y-3,2,8,'#549451')}
+ bubble(200,51,p<.4?'数到三就好。':'咦，已经好啦？')
 }
 function bubble(x,y,msg){
  const b=$('span');b.hidden=!msg;b.textContent=msg
@@ -135,16 +146,13 @@ function indoor(k,p,msg){
  box(344,89,19,10,'#ab5440');r(351,76,3,14,'#36523e');r(341,78,11,6,'#60914e');r(354,73,9,8,'#759b51')
  if(night)r(0,0,400,216,'#171d505e')
  if(k==='sleep'){
-  actor(46,126,0);box(17,111,58,54,'#547d80');r(18,114,56,5,'#a4c6a9')
+  c.save();c.translate(37,130);c.scale(.8,.8);pose("sleep",p);c.restore();box(17,111,58,54,'#547d80');r(18,114,56,5,'#a4c6a9')
   for(let j=0;j<3;j++){let x=58+j*9,y=90-j*8-beat*2;r(x,y,6,1,cream);r(x,y+5,6,1,cream);for(let a=1;a<5;a++)r(x+5-a,y+a,1,1,cream)}
   bubble(107,61,msg);return
  }
  let x=k==='wake'?88+Math.floor(110*p):k==='prep'?300:199
- actor(x,134+beat,0,beat)
+ c.save();c.translate(k==='eat'?174:x,135);c.scale(.8,.8);pose(k==='eat'?'eat':k==='wake'?'walk':'idle',p*2);c.restore()
  if(k==='eat'){
-  r(182,140,34,6,cream);r(185,138,27,6,'#f5f0e1')
-  for(let i=0;i<3-Math.floor(p*3);i++)r(188+i*7,136,6,6,i?'#dc7639':'#839548')
-  let h=beat?114:132;r(208,h,3,15,ink);r(206,h,7,4,cream);r(206,h-2,6,3,'#e48945')
   box(224,134,9,11,'#628d8c')
  }else if(k==='prep'){
   box(282,132,32,19,'#814536');r(295,135,5,13,cream);r(291,139,13,5,cream);r(299,118+beat*5,6,10,'#8edacf')
@@ -155,34 +163,6 @@ function indoor(k,p,msg){
  }
  if(k==='guest'){actor(144,141,day%2+1,beat);bubble(p<.5?144:x,92,msg)}
  else bubble(x,94,msg)
-}
-
-function treatment(e,p){
- inside=true
- const progress=Math.min(1,Math.max(0,(p-.055)/.89)),hp=e.hp+Math.floor(e.gain*progress)
- const kick=p<.16?Math.round(Math.sin(Math.max(0,p-.055)/.105*Math.PI)*5):0
- box(91,54,218,111,'#fbe2ad');r(92,137,216,27,'#cea36c')
- actor(135,145,0,0,4)
- let y=145-kick
- r(228,143,48,4,'#aa784e')
- box(239,y-20,11,18,ink);box(257,y-18,10,17,ink)
- box(230,y-32,35,17,'#46567a');r(231,y-29,9,10,'#7485ab')
- box(239,y-48,29,22,e.fee?'#c65b3e':'#49828f')
- box(248,y-63,29,24,'#ffc392');r(245,y-67,30,10,'#583b34');r(245,y-61,12,15,'#583b34')
- r(269,y-54,3,6,ink);r(274,y-46,5,3,ink);r(260,y-48,6,3,'#ea8373');r(267,y-36,12,6,'#ffc392')
- c.save();c.translate(-Math.round(15*Math.max(0,1-p/.055)),0)
- let h=y-24
- box(207,h-1,24,2,'#d4edf3');box(204,h-4,9,8,'#ed835b')
- box(160,h-10,45,20,'#faffec');r(162,h-8,41,16,'#9bdde4')
- let z=162+Math.floor(37*progress)
- r(162,h-8,z-162,16,'#faffec');box(z,h-8,3,16,'#387189')
- for(let i=166;i<202;i+=6)r(i,h-9,1,i%4?5:8,ink)
- box(z-27,h-2,27,4,'#e3f2eb');box(z-30,h-9,5,18,'#db6047')
- box(156,h-13,4,26,'#67aeb7');box(145,h+4,13,8,'#ffc392');c.restore()
- box(221,65,68,6,'#77524e');r(222,66,Math.round(hp*.66),4,'#65ba69')
- c.fillStyle=ink;c.font='bold 9px monospace';c.fillText('HP '+hp+' / 100',224,62)
- for(let j=0;j<2;j++){let q=(p*2+j*.5)%1,x=282+j*10,a=126-Math.round(q*39);r(x,a,9,3,'#459457');r(x+3,a-3,3,9,'#459457')}
- bubble(200,51,p<.3?'数到三就好。':p<.68?'一……二……':'咦，已经好啦？')
 }
 
 let t=360,run=true,v=1,quiet=false
@@ -216,8 +196,8 @@ function pose(kind,p){
  r(-7,-27,17,10,coat);r(-9,-17,20,2,'#68617a');r(-6,-30,3,13,'#705446')
  if(walk){box(-13,-21,9,8,'#a55d36');r(-10,-20,2,6,cream);r(-12,-18,6,2,cream)}
  // Far elbow and palm on the other side of the waist.
- if(!listen){strokePx([[8,-28],[16,-23],[10,-19]],6,ink);strokePx([[8,-28],[16,-23],[10,-19]],4,'#665b71');box(9,-21,4,4,skin)}
- c.save();c.translate(lean,surprise?-3:0)
+ if(!listen&&!["inject","eat","think"].includes(kind)){strokePx([[8,-28],[16,-23],[10,-19]],6,ink);strokePx([[8,-28],[16,-23],[10,-19]],4,'#665b71');box(9,-21,4,4,skin)}
+ c.save();c.translate(lean,surprise?-1:0)
  box(1,-42,19,15,hair);box(5,-45,12,4,hair);r(3,-41,15,6,hair)
  box(8,-38,14,12,skin);r(7,-40,10,4,hair);r(5,-37,5,8,hair)
  box(6,-34,4,5,skin);r(10,-28,13,6,hair);r(12,-22,8,2,hair)
@@ -225,10 +205,40 @@ function pose(kind,p){
  if(surprise){
   for(let x of [12,19]){box(x,-38,5,6,'#fff');r(x+(p<.23?1:3),-36,2,4,ink);r(x,-41,5,1,ink)}
   box(15,-29,9,p<.25?5:9,'#5d2536');r(17,p<.25?-26:-22,6,2,'#ef806f');r(16,-29,7,2,'#fff')
-  r(29,-47,3,8,'#c73d32');r(29,-37,3,3,'#c73d32')
+  r(29,-44,3,7,'#c73d32');r(29,-35,3,3,'#c73d32')
+ }else if(kind==='think'){
+   strokePx([[15,-37],[20,-39]],2,ink);r(p>.4?19:16,-36,3,3,ink);r(17,-28,5,1,ink)
+ }else if(kind==='sleep'){r(16,-33,6,1,ink);r(18,-28,3,2,ink)
  }else{r(15,-37,6,2,hair);r(19,-35,2,3,ink);r(17,-28,5,1,ink)}
  c.restore()
- if(listen){
+ if(kind==='think'){
+  const lift=Math.min(1,p*5,(1-p)*7),dy=Math.round((1-lift)*9+Math.sin(a*3))
+  const arm=[[-5,-28],[1,-13],[16,-18+dy]]
+  strokePx(arm,7,ink);strokePx(arm,5,'#59576b')
+  c.save();c.translate(0,dy)
+  // Thumb against cheek, forefinger running along the jaw.
+  box(12,-22,9,6,skin);box(10,-29,3,9,skin);box(14,-23,13,3,skin)
+  r(12,-22,8,3,skin);r(15,-23,10,1,'#ffd19b');r(18,-18,3,1,'#b56a49')
+  c.restore()
+ }else if(kind==='inject'){
+  const x=Math.round(8*Math.max(0,1-p/.055)),z=Math.round(17*Math.min(1,p/.94))
+  c.save();c.translate(-x,0)
+  box(45,-15,13,1,'#c9e3df');box(43,-17,5,5,'#d87256')
+  box(21,-20,23,11,'#fff6de');r(23+z,-19,20-z,9,'#8ccfd5')
+  for(let j=25;j<43;j+=4)r(j,-20,1,3,ink)
+  box(10+z,-16,12,3,'#badbd7');box(22+z,-19,2,9,'#438491');box(19,-22,2,15,'#8fc3c6')
+  box(9+z,-19,2,9,'#ce563c')
+  for(let arm of [[[8,-24],[17,-8],[31,-7]],[[-4,-28],[-6,-15],[7+z,-15]]]){
+   strokePx(arm,6,ink);strokePx(arm,4,coat);let [u,v]=arm[2];box(u-2,v-2,5,5,skin)
+  }
+  c.restore()
+ }else if(kind==='eat'){
+  let f=(1-Math.cos(a*2))/2,x=34-Math.round(11*f),y=-15-Math.round(13*f)
+  box(25,-12,20,5,'#699ba0');box(23,-15,24,3,cream);r(27,-17,16,3,'#e48a40')
+  let arm=[[-4,-28],[0,-15],[x-10,y+5]]
+  strokePx(arm,7,ink);strokePx(arm,5,coat);strokePx([[x-10,y+5],[x,y]],2,ink)
+  box(x-12,y+3,5,5,skin);box(x-2,y,6,2,'#94c7c5');r(x-1,y-2,4,2,'#e88e3c')
+ }else if(listen){
   const tx=44+Math.round(3*Math.sin(a*2)),ty=-24+Math.round(4*Math.cos(a*2))
   strokePx([[11,-32],[14,-20],[21,-12],[30,-10],[36,ty+5],[tx,ty]],3,ink)
   strokePx([[11,-32],[14,-20],[21,-12],[30,-10],[36,ty+5],[tx,ty]],1,'#6ab7b6')
@@ -242,12 +252,18 @@ function pose(kind,p){
  }
  c.restore()
 }
-function closeup(kind,p,flip=false){
+function closeup(kind,p,flip=false,e={fee:1}){
  box(91,54,218,111,'#fbe2ad');r(92,137,216,27,'#cea36c')
- c.save();c.translate(200,149);c.scale(flip?-1.75:1.75,1.75)
- if(kind!=='walk'){c.translate(kind==='meet'?-40:-28,0);inside=true;actor(kind==='meet'?82:53,0,1,0,2.65)}
- else c.translate(-5,0)
+ c.save();c.translate(200,153);c.scale(flip?-2:2,2)
+ if(['listen','meet','inject'].includes(kind)){
+  let gap=kind==='listen'?52:kind==='meet'?74:68
+  c.translate(-gap/2,0);c.save();c.translate(gap,kind==='inject'&&p<.16?-Math.round(3*Math.sin(p/.16*Math.PI)):0);resident(e.fee?1:2,kind==='inject');c.restore()
+ }else c.translate(kind==='eat'?-15:-6,0)
  pose(kind,p)
+ if(kind==='sleep'){
+  box(-14,-24,40,25,'#507a82');r(-13,-22,38,3,'#9ac9b7')
+  for(let j=0;j<2;j++){let x=29+j*9,y=-34-j*8-Math.round(2*Math.sin(p*6.28));strokePx([[x,y],[x+6,y],[x,y+6],[x+6,y+6]],2,ink)}
+ }
  c.restore()
 }
 function schedule(){
@@ -256,6 +272,7 @@ function schedule(){
  [360,'wake','起床','早啊，今天手指还算听话。',4],
  [390,'eat','早餐','先吃饭，再去管别人。',4],
  [430,'prep','清点药箱','一包、两包……第三包呢？',4],
+ [465,'think','想一想 · 药包去哪儿了','刚才放哪儿了来着？',4],
  [480,'book','翻看病簿','找到了，压在病簿底下。',3],
  [535,'guest',d[0]+'来访',[d[1],d[2]],7],
  [610,'book',d[3],'下午去看看昨天扭脚的孩子。',4],
@@ -295,7 +312,8 @@ function frame(){
  const p=(t-m)/((list[i+1]?.[0]||1801)-m),step=Math.floor(p*seconds*4)%2
  const msg=Array.isArray(line)?line[+(p>=.5)]:line
  const events=quiet?[]:patients,done=events.filter(e=>t>=e[0]+10)
- if(['wake','eat','prep','guest','sleep','book'].includes(k)){
+ if(k==='think'){indoor('book',p,'');closeup('think',p);bubble(200,51,msg)}
+ else if(['wake','eat','prep','guest','sleep','book'].includes(k)){
   indoor(k,p,msg)
  }else{
   map(t);inside=false
@@ -314,7 +332,7 @@ function frame(){
    if(t<a){r(h-1,69,2,4,'#ff6248');r(h-1,74,2,1,'#ff6248');if(k==='meet'&&p<.5)sx=h}
   }
   if(k==='meet'||k==='listen'){
-   closeup(k,p);bubble(200,51,msg)
+   closeup(k,p,false,{fee:m<1150?1:0});bubble(200,51,msg)
   }else if(k==='heal'){
    let [,,,hp,gain,fee]=events.find(e=>e[0]===m)
    treatment({hp,gain,fee},p)
@@ -350,20 +368,20 @@ function tick(now){
 frame()
 setInterval(()=>tick(performance.now()),33)
 
-const names=['扶腰行走','发现伤者','听诊','打针','吃饭','睡觉']
+const names=['扶腰行走','发现伤者','听诊','打针','吃饭','睡觉','思考']
 let preview=false,chosen=-1,clockMs=0,frozen=false
 const surface=document.createElement('canvas')
 surface.width=400;surface.height=216
 function sample(target,i){
  c=surface.getContext('2d')
  r(0,0,400,216,'#fbe2ad')
- const cycle=[1400,2400,3100,5500,3000,4000][i],p=clockMs%cycle/cycle
+ const cycle=[1400,2400,3100,5500,3000,4000,3400][i],p=clockMs%cycle/cycle
  if(i<3)closeup(['walk','meet','listen'][i],p,i<2&&Math.floor(clockMs/cycle)%2===1)
  else if(i===3)treatment({hp:48,gain:15,fee:1},p)
- else indoor(i===4?'eat':'sleep',p,'')
+ else closeup(['eat','sleep','think'][i-4],p)
  const out=target.getContext('2d')
  out.imageSmoothingEnabled=false
- out.drawImage(surface,...(i<4?[92,54,216,111]:i===4?[122,82,156,80]:[0,62,216,111]),0,0,432,222)
+ out.drawImage(surface,92,54,216,111,0,0,432,222)
  c=world
 }
 function gallery(){
@@ -387,8 +405,8 @@ function toggle(){
 $('#open').onclick=toggle
 $('#all').onclick=()=>choose(-1)
 $('#freeze').onclick=()=>{frozen=!frozen;$('#freeze').textContent=frozen?'继续':'暂停动作'}
-$('#previous').onclick=()=>choose((chosen+5)%6)
-$('#forward').onclick=()=>choose((chosen+1)%6)
+$('#previous').onclick=()=>choose((chosen+names.length-1)%names.length)
+$('#forward').onclick=()=>choose((chosen+1)%names.length)
 if(location.hash==='#actions')toggle()
 setInterval(()=>{if(preview&&!document.hidden&&!frozen){clockMs+=50;gallery()}},50)
 </script></html>
