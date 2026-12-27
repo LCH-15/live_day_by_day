@@ -1,9 +1,9 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>过日子 · 夜诊</title>
-<style>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Lyon 的一天</title>
+<style> @media(max-width:640px){nav input{order:5;flex-basis:100%}main{margin:8px auto}header b{font-size:15px}nav{justify-content:space-between}}
 *{box-sizing:border-box;border-radius:0}body{margin:0;background:#191f25;color:#eee8d5;font:15px/1.6 monospace,sans-serif}main{width:min(1100px,96%);margin:3vh auto}header,footer,nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}b,time{color:#ffda89;font-size:19px}button,select{background:#303941;border:1px solid #596166;color:inherit;padding:6px 10px;font:inherit;cursor:pointer}button:hover{background:#485050}section{position:relative}canvas{width:100%;display:block;image-rendering:pixelated}span{position:absolute;transform:translate(-50%,-100%);background:#fff4d6;color:#282831;padding:4px 9px;border:2px solid #282831;white-space:nowrap;font-size:clamp(11px,1.5vw,16px)}span:after{content:'';position:absolute;left:48%;bottom:-6px;border:5px solid transparent;border-top-color:#fff4d6;border-bottom:0}input{flex:1;min-width:90px;accent-color:#ebbc71}article{border-block:1px solid #465054;padding:12px 0}small{color:#b6c4c6;font-size:14px}pre{white-space:pre-wrap;font:inherit;max-width:46em;margin:auto;padding:20px 0}summary{cursor:pointer} @media(max-width:600px){header,footer,nav{gap:6px}body,small{font-size:12px}button,select{padding:4px}}
-</style><main><header><b>过日子　/　夜诊</b><div style="flex:1">Lyon　78 岁</div><select id=mode aria-label="情景"><option>街头遇诊</option><option>平安夜巡</option></select></header>
+</style><main><header><b>医者的一天</b><div style="flex:1">Lyon　78 岁</div><select id=mode aria-label="情景"><option>街头遇诊</option><option>平安夜巡</option></select><button id=roll>换一天</button></header>
 <section><canvas width=400 height=216></canvas><span hidden></span></section>
-<nav><time></time><button id=play>暂停</button><input id=seek type=range min=360 max=1320 aria-label="时间"><button id=speed>1×</button><button id=next>下一段</button></nav>
+<nav><time></time><button id=play>暂停</button><input id=seek type=range min=360 max=1800 aria-label="时间"><button id=speed>1×</button><button id=shot>看治疗</button><button id=next>下一段</button></nav>
 <article><div id=status></div><small id=record></small></article><footer><small id=stats></small></footer><details><summary>人物小传与交互设定</summary><pre>
 # 过日子 · Lyon 的夜诊
 ## 人物小传
@@ -42,7 +42,7 @@ Lyon 在镇上行医四十六年了。年轻时他爱穿一件黑长衫，给孩
 
 ## 演示范围
 
-HTML 是独立的单日脚本回放。两名临时居民用于演示轻伤、重伤、收费与回访登记，可切换平安夜巡。白天无来客，初始精力 70，午睡后 80，出门后 65。拖动时间按事件重算。多人决策、跨日记忆及其他属性结算留给班级模拟器。原仓库的日程数据与巡唱动画不载入本版。
+HTML 是独立的单日脚本回放。两名临时居民用于演示轻伤、重伤、收费与回访登记，可切换平安夜巡。白天有随机访客和街头偶遇，初始精力 70，午睡后 80，出门后 65。拖动时间按事件重算。多人决策、跨日记忆及其他属性结算留给班级模拟器。原仓库的日程数据与巡唱动画不载入本版。
 </pre></details></main><script>
 const $=q=>document.querySelector(q),c=$('canvas').getContext('2d'), ink='#30313d',cream='#ffe4aa'
 function r(x,y,w,h,k){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
@@ -84,47 +84,207 @@ function person(x,y,n,step,heal){
  r(x-6,y-1,13,2,'#34263766')
  const rows=['...kkkkk...','..khhhhhk..','.khhhhhhhk.','.khhfffffk.','.khfkffkfk.','..kffffffk.',n?'..kkfffkk..':'..khhhhhk..','..kbbhbbk..','.kbbbsbbbk.','.kfbbsbbfk.','..ksssssbk.','..kbbbbbk..','.kbbbbbbbk.','.kkkkkkkkk.',step?'..kk...kk..':'...kk.kk...']
  rows.forEach((line,j)=>[...line].forEach((a,i)=>{if(colors[a])r(x+i-5+(heal&&j<7?2:0),y+j-15+(heal?2:0),1,1,colors[a])}))
- if(!n){
+ if(!n&&!inside){
   box(x-9,y-6,7,6,'#935539');r(x-6,y-5,1,4,cream);r(x-7,y-4,3,1,cream)
   if(heal){r(x+4,y-6-step,7,2,cream);r(x+10,y-8-step,3,5,cream)}
   else{r(x+5,y-7,1,4,ink);box(x+4,y-4,3,3,'#ffd367')}
  }
 }
-let t=1080,run=true,v=1,quiet=false
-// Start minute, street position, patient, initial HP, fee
-const visits=[[1110,143,92,'摊主',48,1],[1170,302,92,'学徒',14,0]]
-function result(e){return Math.min(100,e[4]+(e[4]<20?20:15))}
-function frame(){
- map(t)
- const a=quiet?[]:visits,done=a.filter(e=>t>=e[0]+10),active=a.find(e=>t>=e[0]&&t<e[0]+10)
- let path=[[360,56,70],[1080,56,70],[1086,56,92],[1110,131,92],[1120,131,92],[1170,290,92],[1180,290,92],[1195,341,92],[1210,341,171],[1240,200,171],[1270,56,171],[1280,56,92],[1290,56,70],[1321,56,70]]
- if(quiet)path=path.filter(p=>![1110,1120,1170,1180].includes(p[0]))
- let i=path.findIndex(p=>p[0]>t),[u,x,y]=path[i-1],[end,X,Y]=path[i],f=(t-u)/(end-u)
- x=Math.round(x+(X-x)*f);y=Math.round(y+(Y-y)*f)
- let talk='',who=x,top=y
- a.forEach(([m,h,j,name,hp,fee],idx)=>{
-  if(t<m-20||t>=m+18)return
-  person(h,j,idx+1,0,false)
-  if(t<m){r(h-1,j-23,2,4,'#ff6349');r(h-1,j-18,2,1,'#ff6349')}
-  if(t>=m-5&&t<m+16){
-   talk=t<m?(idx?'我身上没带钱。':'明早还得出摊呢。'):t<m+5?(idx?'钱的事先放放。':'哪只手？'):t<m+10?(idx?'劳驾，帮我提一下灯。':'手放这儿，别动。'):(idx?'明天我再来看你。':'好了，试着动一动。')
-   who=t<m?h:x;top=j
-  }
- })
- if(t>=1080&&t<1290)person(x,y,0,Math.floor(t*2)%2,!!active)
- const b=$('span');b.hidden=!talk;b.textContent=talk;b.style.left=who/4+'%';b.style.top=(top-19)/2.16+'%'
- $('time').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')
- $('#seek').value=t
- $('#status').textContent=active?'现场治疗 · '+active[3]+'　'+(active[4]<20?'重伤':'轻伤')+'　'+Math.floor(t-active[0])+' / 10 分钟':t<480?'诊所 · 起床备药':t<660?'诊所 · 坐诊':t<780?'家中 · 午餐与小睡':t<1020?'诊所 · 整理病簿，今日无预约回访':t<1080?'家中 · 吃饭，装好三包药':t<1195?'夜巡 · 从诊所沿街走向木桥':t<1210?'夜巡 · 沿河向南走':t<1260?'夜巡 · 经过喷泉南街':t<1290?'归途 · 返回诊所':t<1320?'诊所 · 记下今日出诊情况':'熄灯 · 入睡'
- $('#record').textContent=done.map(e=>e[3]+' HP '+e[4]+' → '+result(e)+(e[5]?' · 收 1 币':' · 免费，明日回访')).join('　 /　 ')||(t>=1290?'今晚无人受伤。':'今日尚无治疗记录')
- $('#stats').textContent='精力 '+(70+(t>=780?10:0)-(t>=1080?15:0)-5*done.length)+'　 药包 '+(3-done.length)+' / 3　 金币 '+(30+done.reduce((s,e)=>s+e[5],0))+'　 明日回访 '+done.filter(e=>result(e)<60).length+' 人'
- $('#play').textContent=run?'暂停':t>=1320?'重播':'播放'
+
+let inside=false
+function actor(x,y,n,step=0,scale=2){
+ c.save();c.translate(x,y);c.scale(scale,scale);person(0,0,n,step,false);c.restore()
 }
-$('#seek').oninput=e=>{run=false;t=+e.target.value;frame()}
-$('#play').onclick=()=>{if(t>=1320)t=360;run=!run;frame()}
+function bubble(x,y,msg){
+ const b=$('span');b.hidden=!msg;b.textContent=msg
+ b.style.left=Math.min(74,Math.max(26,x/4))+'%';b.style.top=y/2.16+'%'
+}
+function indoor(k,p,msg){
+ inside=true
+ const beat=Math.floor(p*8)%2,wood='#875339',light='#e9b977',night=t>=1260&&t<1740
+ r(0,0,400,216,'#472f36')
+ for(let j=0;j<15;j++)for(let x=-40*(j%2);x<400;x+=80){
+  r(x,68+j*11,79,10,j%3?'#b57a51':'#ba8055');r(x+3,70+j*11,43,1,'#cb9260');r(x+6,74+j*11,2,1,wood)
+ }
+ r(0,0,400,65,'#dbc08c')
+ for(let x=0;x<400;x+=12)r(x,0,1,65,'#d0ae78')
+ r(0,58,400,9,wood);r(0,0,400,6,wood)
+ for(let x of [34,178,320]){
+  box(x-3,11,50,40,wood);box(x,14,44,33,night?'#374266':'#94c9cf')
+  r(x+21,14,2,34,wood);r(x,29,44,2,wood);r(x-6,50,56,4,light)
+  if(night)r(x+6,20,3,3,cream)
+  else{r(x+4,38,11,8,'#60914e');r(x+27,34,16,12,'#85ad59')}
+ }
+ for(let x of [100,250]){
+  box(x,13,48,62,wood)
+  for(let j=0;j<3;j++){
+   r(x+3,17+j*17,42,15,'#452f31')
+   for(let l=0;l<4;l++){let a=x+6+l*10,b=24+j*17
+    r(a+2,b-3,3,4,cream);r(a,b,7,8,['#ad563e','#79a89d','#d9ad55'][(l+j)%3]);r(a,b+3,7,2,cream)}
+  }
+  for(let i=0;i<3;i++){box(x+2+i*15,66,13,7,light);r(x+7+i*15,68,3,2,ink)}
+ }
+ box(95,103,211,82,'#773f3b');r(99,107,203,74,light);r(101,109,199,70,'#a95640')
+ for(let x=106;x<298;x+=9)for(let y of [112,174])r(x,y,5,2,cream)
+ box(12,83,68,96,wood);box(16,87,60,82,'#fff1cc');box(24,91,44,18,'#e2ceb2')
+ box(20,113,52,54,'#547d80');r(20,116,52,4,'#a4c6a9')
+ for(let x of [159,232])box(x,155,7,21,wood)
+ box(151,132,96,25,wood);box(151,129,96,23,light)
+ box(319,100,65,70,wood)
+ for(let x of [323,353])for(let y of [105,126,147]){box(x,y,26,17,light);r(x+10,y+7,6,3,wood)}
+ box(344,89,19,10,'#ab5440');r(351,76,3,14,'#36523e');r(341,78,11,6,'#60914e');r(354,73,9,8,'#759b51')
+ if(night)r(0,0,400,216,'#171d505e')
+ if(k==='sleep'){
+  actor(46,126,0);box(17,111,58,54,'#547d80');r(18,114,56,5,'#a4c6a9')
+  for(let j=0;j<3;j++){let x=58+j*9,y=90-j*8-beat*2;r(x,y,6,1,cream);r(x,y+5,6,1,cream);for(let a=1;a<5;a++)r(x+5-a,y+a,1,1,cream)}
+  bubble(107,61,msg);return
+ }
+ let x=k==='wake'?88+Math.floor(110*p):k==='prep'?300:199
+ actor(x,134+beat,0,beat)
+ if(k==='eat'){
+  r(182,140,34,6,cream);r(185,138,27,6,'#f5f0e1')
+  for(let i=0;i<3-Math.floor(p*3);i++)r(188+i*7,136,6,6,i?'#dc7639':'#839548')
+  let h=beat?114:132;r(208,h,3,15,ink);r(206,h,7,4,cream);r(206,h-2,6,3,'#e48945')
+  box(224,134,9,11,'#628d8c')
+ }else if(k==='prep'){
+  box(282,132,32,19,'#814536');r(295,135,5,13,cream);r(291,139,13,5,cream);r(299,118+beat*5,6,10,'#8edacf')
+ }else if(k!=='wake'){
+  box(180,134,38,14,cream);r(199,134,1,14,wood)
+  for(let j=0;j<3;j++)r(183,137+j*3,11+beat,1,wood)
+  r(208+beat*3,124,2,17,ink)
+ }
+ if(k==='guest'){actor(144,141,day%2+1,beat);bubble(p<.5?144:x,92,msg)}
+ else bubble(x,94,msg)
+}
+
+function treatment(e,p){
+ inside=true
+ const progress=Math.min(1,Math.max(0,(p-.055)/.89)),hp=e.hp+Math.floor(e.gain*progress)
+ const kick=p<.16?Math.round(Math.sin(Math.max(0,p-.055)/.105*Math.PI)*5):0
+ box(91,54,218,111,'#fbe2ad');r(92,137,216,27,'#cea36c')
+ actor(135,145,0,0,4)
+ let y=145-kick
+ r(228,143,48,4,'#aa784e')
+ box(239,y-20,11,18,ink);box(257,y-18,10,17,ink)
+ box(230,y-32,35,17,'#46567a');r(231,y-29,9,10,'#7485ab')
+ box(239,y-48,29,22,e.fee?'#c65b3e':'#49828f')
+ box(248,y-63,29,24,'#ffc392');r(245,y-67,30,10,'#583b34');r(245,y-61,12,15,'#583b34')
+ r(269,y-54,3,6,ink);r(274,y-46,5,3,ink);r(260,y-48,6,3,'#ea8373');r(267,y-36,12,6,'#ffc392')
+ c.save();c.translate(-Math.round(15*Math.max(0,1-p/.055)),0)
+ let h=y-24
+ box(207,h-1,24,2,'#d4edf3');box(204,h-4,9,8,'#ed835b')
+ box(160,h-10,45,20,'#faffec');r(162,h-8,41,16,'#9bdde4')
+ let z=162+Math.floor(37*progress)
+ r(162,h-8,z-162,16,'#faffec');box(z,h-8,3,16,'#387189')
+ for(let i=166;i<202;i+=6)r(i,h-9,1,i%4?5:8,ink)
+ box(z-27,h-2,27,4,'#e3f2eb');box(z-30,h-9,5,18,'#db6047')
+ box(156,h-13,4,26,'#67aeb7');box(145,h+4,13,8,'#ffc392');c.restore()
+ box(221,65,68,6,'#77524e');r(222,66,Math.round(hp*.66),4,'#65ba69')
+ c.fillStyle=ink;c.font='bold 9px monospace';c.fillText('HP '+hp+' / 100',224,62)
+ for(let j=0;j<2;j++){let q=(p*2+j*.5)%1,x=282+j*10,a=126-Math.round(q*39);r(x,a,9,3,'#459457');r(x+3,a-3,3,9,'#459457')}
+ bubble(200,51,p<.3?'数到三就好。':p<.68?'一……二……':'咦，已经好啦？')
+}
+
+let t=360,run=true,v=1,quiet=false
+const guests=[
+ ['邮差','这封信是给您的。','又是催我去体检的？','信里夹着一片银杏叶。'],
+ ['裁缝','药箱借我看一眼？','肩带别换，补两针就好。','裁缝补好了药箱肩带。'],
+ ['面包师','诊费能用面包抵吗？','那我可要挑最大的。','晚饭多了一只面包。'],
+ ['花匠','您那盆薄荷又活了！','我才给它办过葬礼。','窗台又多了一盆薄荷。']]
+let day=Math.floor(Math.random()*4),cat=Math.random()<.5
+const patients=[[1110,143,'摊主',48,15,1],[1170,302,'学徒',14,20,0]]
+function schedule(){
+ const d=guests[day]
+ return [
+ [360,'wake','起床','早啊，今天手指还算听话。',4],
+ [390,'eat','早餐','先吃饭，再去管别人。',4],
+ [430,'prep','清点药箱','一包、两包……第三包呢？',4],
+ [480,'book','翻看病簿','找到了，压在病簿底下。',3],
+ [535,'guest',d[0]+'来访',[d[1],d[2]],7],
+ [610,'book',d[3],'下午去看看昨天扭脚的孩子。',4],
+ [660,'eat','午饭','又把盐当成糖了……',4],
+ [720,'sleep','午睡','就眯五分钟。',4],
+ [780,'walk','出门回访','糟了，睡了整整一小时。',4],
+ [830,'visit','回访 · 昨天扭脚的孩子',['还疼吗？','不疼啦，能跳给您看！'],6],
+ [900,'fun',cat?'偶遇 · 小猫跟了一路':'偶遇 · 喷泉边的邻居',cat?['喵！','药箱里真没有鱼。']:['教皇，坐一会儿吧。','这把椅子还给我留着呀。'],6],
+ [970,'back','回家','今晚早点出门。',3],
+ [1020,'eat','晚餐',day===2?'这面包还热着。':'热汤得趁热喝。',4],
+ [1060,'prep','背上药箱',day===1?'肩带补得真好。':'旧肩带还能撑一阵。',3],
+ [1080,'street','夜巡 · 从诊所出发','沿着老路，走一圈。',4],
+ ...(quiet?[]:patients.flatMap(([m,x,name,hp,g,fee])=>[
+ [m-6,'meet','发现伤者 · '+name,fee?['明早还得出摊呢。','我替你看摊，坐下吧。']:['我身上没带钱。','钱的事先放放。'],4],
+ [m,'heal','现场治疗 · '+name,'',5.5],
+ [m+10,'after','治疗结束 · '+name,fee?'好了，试着动一动。':'明天我再来看你。',3],
+ [m+17,'street','继续巡诊','',3]])),
+ [1200,'street','沿河向南','桥上的灯该换了。',4],
+ [1230,'street','喷泉南街',quiet?'今晚大家都好好的。':'明天记得绕去桥边。',4],
+ [1260,'street','归途','回家喽。',3],
+ [1290,'book','整理病簿',quiet?'今天没用上药，挺好。':'明天先去看那个学徒。',4],
+ [1320,'sleep','夜间睡眠','晚安。',4],
+ [1510,'sleep','梦里 · 妻子正在穿针引线','把药箱放下来吧，我给你缝。',5],
+ [1740,'sleep','次日清晨','呼……',3],
+ [1800,'sleep','一天结束','天亮了。',1]]
+}
+function position(path){
+ let i=path.findIndex(a=>a[0]>t)
+ if(i<=0)return path[i===0?0:path.length-1].slice(1)
+ let [m,x,y]=path[i-1],[n,X,Y]=path[i],p=(t-m)/(n-m)
+ return [Math.round(x+(X-x)*p),Math.round(y+(Y-y)*p)]
+}
+
+function frame(){
+ const list=schedule(),i=list.filter(a=>a[0]<=t).length-1,[m,k,title,line,seconds]=list[i]
+ const p=(t-m)/((list[i+1]?.[0]||1801)-m),step=Math.floor(p*seconds*4)%2
+ const msg=Array.isArray(line)?line[+(p>=.5)]:line
+ const events=quiet?[]:patients,done=events.filter(e=>t>=e[0]+10)
+ if(['wake','eat','prep','guest','sleep','book'].includes(k)){
+  indoor(k,p,msg)
+ }else{
+  map(t);inside=false
+  const path=[[780,56,70],[790,56,92],[830,130,92],[873,130,92],[895,200,92],[900,200,104],[957,200,104],[970,200,92],[1010,56,92],[1020,56,70],[1080,56,70],[1086,56,92],
+  ...events.flatMap(([m,h])=>[[m-6,h-13,92],[m+16,h-13,92]]),
+  [1200,341,92],[1230,341,171],[1260,56,171],[1290,56,70]]
+  let [x,y]=position(path),sx=x
+  if(k==='visit'){actor(144,92-(p>.5?step*4:0),1,step,1);if(p>.5)sx=144}
+  if(k==='fun'){
+   if(cat){box(211,99,9,5,'#d97e39');r(211,96,2,4,ink);r(216,96,2,4,ink);r(220,96-step,2,6,'#d97e39')}
+   else actor(214,104,2,0,1)
+   if(p<.5)sx=214
+  }
+  for(let [a,h,name,hp,g,fee] of events)if(t>=a-18&&t<a+17){
+   actor(h,92,fee?1:2,0,1)
+   if(t<a){r(h-1,69,2,4,'#ff6248');r(h-1,74,2,1,'#ff6248');if(k==='meet'&&p<.5)sx=h}
+  }
+  if(k==='heal'){
+   let [,,,hp,gain,fee]=events.find(e=>e[0]===m)
+   treatment({hp,gain,fee},p)
+  }else{actor(x,y,0,['meet','after','fun','visit'].includes(k)?0:step,1);bubble(sx,y-20,msg)}
+ }
+ let clock=Math.floor(t)%1440
+ $('time').textContent=(t>=1440?'次日 ':'')+String(Math.floor(clock/60)).padStart(2,'0')+':'+String(clock%60).padStart(2,'0')
+ $('#seek').value=t
+ $('#status').textContent=title+(k==='heal'?'　'+Math.floor(p*100)+'%':'')
+ $('#record').textContent=done.map(e=>e[2]+' HP '+e[3]+' → '+(e[3]+e[4])+(e[5]?' · 收 1 币':' · 免费，明日回访')).join('　 /　 ')||(t>=1290?'今晚无人受伤。':t>=610?guests[day][3]:'今日尚无治疗记录')
+ $('#stats').textContent='精力 '+Math.min(100,70+(t>=780?10:0)-(t>=1080?15:0)-5*done.length+(t>=1800?30:0))+'　 药包 '+(3-done.length)+' / 3　 金币 '+(30+done.reduce((s,e)=>s+e[5],0))+'　 明日回访 '+done.filter(e=>e[3]+e[4]<60).length+' 人'
+ $('#play').textContent=run?'暂停':t>=1800?'重播':'播放'
+}
+let last=performance.now()
+function jump(n,playing){t=n;run=playing;last=performance.now();frame()}
+$('#seek').oninput=e=>jump(+e.target.value,false)
+$('#play').onclick=()=>jump(t>=1800?360:t,!run)
 $('#speed').onclick=e=>{v=v===4?1:v*2;e.target.textContent=v+'×'}
-$('#mode').onchange=e=>{quiet=!!e.target.selectedIndex;t=1080;run=true;frame()}
-$('#next').onclick=()=>{t=[480,660,780,1020,1080,...(quiet?[]:[1110,1120,1170,1180]),1210,1290,1320].find(z=>z>t)||360;run=false;frame()}
+$('#mode').onchange=e=>{quiet=!!e.target.selectedIndex;jump(1080,true)}
+$('#roll').onclick=()=>{day=(day+1+Math.floor(Math.random()*3))%4;cat=Math.random()<.5;jump(360,true)}
+$('#shot').onclick=()=>{quiet=false;$('#mode').selectedIndex=0;jump(t>=1110&&t<1170?1170:1110,true)}
+$('#next').onclick=()=>jump(schedule().find(a=>a[0]>t)?.[0]||360,false)
+function tick(now){
+ const dt=Math.min(.15,(now-last)/1000);last=now
+ if(!run||document.hidden)return
+ const list=schedule(),i=list.filter(a=>a[0]<=t).length-1,[m,k,,,duration]=list[i],end=list[i+1]?.[0]||1800
+ t=Math.min(end,t+(end-m)*dt*(k==='heal'?1:v)/duration)
+ if(t>=1800)run=false
+ frame()
+}
 frame()
-setInterval(()=>{if(run){t=Math.min(1320,t+v*(t<1080?1.6:.09));if(t>=1320)run=false;frame()}},40)
+setInterval(()=>tick(performance.now()),33)
 </script></html>
