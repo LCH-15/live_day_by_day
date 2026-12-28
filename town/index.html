@@ -175,7 +175,7 @@ D　同一时间出现多项请求
 次晨健康 59.3，饱腹 75。当天现金净流入 4 币，其中 3 币来自饮品，1 币来自治疗。按试算进价，饮品毛利为 1.5 币，不含其他经营成本。若次日补满饮品，实付 1.5 币后余额为 32.5 币。居民对 Lyon 的好感与 Lyon 对陪伴者的好感按各自方向结算。
 
 建议联调的三个情景　米欧没钱也可以翻杯；布莱克坐满一小时只恢复一次体力；深谈到一半收到重伤呼叫时，Lyon 能保存谈话意愿、先去救人，回店后再询问是否继续。三个场景都不需要恢复巡唱功能。
-</pre></details></div><div id=poses hidden><nav><b id=label></b><button id=freeze>暂停动作</button></nav><div id=grid></div><div id=focus hidden><canvas id=big width=432 height=222></canvas><nav><button id=previous>上一项</button><button id=all>全部动作</button><button id=forward>下一项</button></nav></div></div></main><script>
+</pre></details></div><div id=poses hidden><nav><b id=label></b><button id=freeze>暂停动作</button></nav><div id=grid></div><div id=focus hidden><canvas id=big width=384 height=228></canvas><nav><button id=previous>上一项</button><button id=all>全部动作</button><button id=forward>下一项</button></nav></div></div></main><script>
 const $=q=>document.querySelector(q),world=$('canvas').getContext('2d');let c=world, ink='#30313d',cream='#ffe4aa'
 function r(x,y,w,h,k){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
 function box(x,y,w,h,k){r(x-1,y-1,w+2,h+2,ink);r(x,y,w,h,k)}
@@ -233,10 +233,10 @@ function actor(x,y,n,step=0,scale=2){
 function treatment(e,p){
  closeup('inject',p,false,e)
  const hp=e.hp+Math.round(e.gain*Math.min(1,p/.94))
- box(195,65,49,5,'#834e41');r(196,66,Math.round(hp*.47),3,'#76b871')
- c.fillStyle=ink;c.font='bold 8px monospace';c.fillText('HP '+hp,199,63)
+ box(152,42,49,5,'#834e41');r(153,43,Math.round(hp*.47),3,'#76b871')
+ c.fillStyle=ink;c.font='bold 8px monospace';c.fillText('HP '+hp,154,40)
  for(let i=0;i<2;i++){let y=128-36*((p*2+i*.5)%1),x=287+i*10;r(x,y,8,2,'#549451');r(x+3,y-3,2,8,'#549451')}
- bubble(200,51,p<.4?'数到三就好。':'咦，已经好啦？')
+ bubble(200,31,p<.4?'数到三就好。':'咦，已经好啦？')
 }
 function bubble(x,y,msg){
  const b=$('span');b.hidden=!msg;b.textContent=msg
@@ -278,7 +278,7 @@ function indoor(k,p,msg){
  box(344,89,19,10,'#ab5440');r(351,76,3,14,'#36523e');r(341,78,11,6,'#60914e');r(354,73,9,8,'#759b51')
  if(night)r(0,0,400,216,'#171d505e')
  if(k==='sleep'){
-  c.save();c.translate(37,130);c.scale(.8,.8);pose("sleep",p);c.restore();box(17,111,58,54,'#547d80');r(18,114,56,5,'#a4c6a9')
+  c.save();c.translate(37,130);c.scale(.8,.8);pose("sleep",p);c.restore()
   for(let j=0;j<3;j++){let x=58+j*9,y=90-j*8-beat*2;r(x,y,6,1,cream);r(x,y+5,6,1,cream);for(let a=1;a<5;a++)r(x+5-a,y+a,1,1,cream)}
   bubble(107,61,msg);return
  }
@@ -307,98 +307,148 @@ let day=Math.floor(Math.random()*4),cat=Math.random()<.5
 const patients=[[1070,143,'摊主',48,15,1],[1105,302,'学徒',14,20,0]]
 
 // Side-view sprite in local pixel coordinates. Mirror the full pose for left-facing movement.
-function strokePx(points,w,color){
- for(let i=1;i<points.length;i++){
-  const [a,b]=points[i-1],[x,y]=points[i],n=Math.max(1,Math.ceil(Math.max(Math.abs(x-a),Math.abs(y-b))))
-  for(let j=0;j<=n;j++)r(a+(x-a)*j/n-w/2,b+(y-b)*j/n-w/2,w,w,color)
+const moves=[
+['idle','待机',3.2],['walk','扶腰行走',1.6],['rush','提箱赶路',1.1],['meet','发现伤者',2.4],['listen','听诊',3.6],['inject','大针筒治疗',5.5],['think','托腮思考',3.4],['eat','吃饭',3],['sleep','睡觉',4],['light','点亮提灯',2.8],['wipe','擦杯子',2.4],['pour','倒饮品',3.2],['cup','翻杯邀请',3.4],['chat','倾听与点头',4],['sit','广场歇脚',3.6],['bench','挪箱让座',4],['write','记录回访',3.2],['bye','挥手道别',2.5]]
+const palette=['00000000','211e3b','38375c','575987','878fb8','c2cce0','fff4d9','fffdf4','f7cb96','ce826c','a94751','ef625d','ffbd54','995134','693949','54cebf','b7ffeb','488384']
+const rgba=palette.map((s,i)=>i?[0,2,4].map(j=>parseInt(s.slice(j,j+2),16)).concat(255):[0,0,0,0])
+function renderSprite(id,f,dir=1,solo=false){
+ const out=new Uint8Array(128*76),q=f/40,a=q*6.283185,round=Math.round,sin=Math.sin
+ const ramp=(l,h)=>Math.min(1,Math.max(0,(f-l)/(h-l))),hold=(l,h,u,v)=>ramp(l,h)-ramp(u,v)
+ const walk=id==='walk'||id==='rush',run=id==='rush',exam=id==='listen',shot=id==='inject',shock=id==='meet'&&f>=6&&f<34,seat=id==='sit'||id==='bench',sleep=id==='sleep',think=id==='think',talk=id==='chat',guest=exam||shot||id==='meet'||talk||id==='bench'
+ const side=dir!==0?1:0,flip=dir<0,center=guest?(shot?36:exam?42:39):['pour','cup','light','eat','write','wipe'].includes(id)?53:64
+ let X=id==="sit"?45:center,Y=62
+ function r(x,y,w,h,k){x=round(x)+X;y=round(y)+Y;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(i>=0&&i<128&&j>=0&&j<76)out[j*128+(flip?127-i:i)]=k}
+ function b(x,y,w,h,k){r(x-1,y-1,w+2,h+2,1);r(x,y,w,h,k)}
+ function line(x,y,u,v,w,k){let n=Math.max(1,Math.ceil(Math.max(Math.abs(u-x),Math.abs(v-y))));for(let i=0;i<=n;i++)r(x+(u-x)*i/n-(w>>1),y+(v-y)*i/n-(w>>1),w,w,k)}
+ function limb(x,y,u,v){line(x,y,u,v,6,1);line(x,y,u,v,4,2);line(x-1,y-1,u-1,v-1,1,3);b(u-2,v-2,4,4,8)}
+ function cross(x,y,k){r(x-1,y-3,2,6,k);r(x-3,y-1,6,2,k)}
+ function bag(x,y){b(x+4,y-3,5,4,14);b(x,y,13,10,14);r(x,y,12,7,13);r(x,y,12,1,12);cross(x+6,y+5,6)}
+ function mug(x,y,invert,fill=0){b(x+7,y-6,3,4,12);b(x,y-8,8,8,5);r(x,y-8,6,7,6);r(x,y-7,2,4,7);r(x,y-(invert?1:8),8,2,fill||14)}
+ function patient(x,back=false){
+  X+=x;let dy=shot&&f>=3&&f<=8?-[1,3,5,4,2,0][f-3]:0;Y+=dy
+  for(let j of [-7,1]){b(j,-9,6,8,2);r(j,-3,6,2,3)}
+  b(-8,-20,16,13,10);r(-7,-19,12,10,11);r(-7,-11,14,2,14);b(-11,-18,4,9,10);r(-11,-12,4,3,8)
+  if(back)b(-10,-11,13,5,3)
+  b(-10,-35,20,15,14);b(-7,-39,14,5,14);r(-8,-35,15,4,13);r(-5,-39,7,1,12)
+  let off=back?4:-3;r(-7+off,-32,15,11,8);r(-8+off,-30,17,7,8);r(-6+off,-32,13,2,9)
+  for(let h of [-5,3]){r(h+off,-29,2,3,1);r(h+off,-26,3,1,9)}
+  r(off-2,-24,4,dy?3:1,1);if(back)r(9,-28,3,3,8)
+  if(id==='meet'){r(-2,-50,3,6,11);r(-2,-42,3,2,11)}
+  Y-=dy;X-=x
  }
+ if(seat){b(-21,-15,85,6,13);b(-21,-7,85,3,13);for(let x of [-18,58])b(x,-4,4,3,14)}
+ if(guest&&!solo&&(!seat||f>=22))patient(shot?57:exam?42:49,shot)
+ let swing=sin(a*2),rise=walk?round(Math.abs(swing)*2):+(f>=12&&f<30),sit=seat?3:0
+ if(sleep){b(-23,-23,46,22,14);b(-20,-24,40,18,6);sit=7}
+ if(!sleep)for(let i of [-1,1]){
+  const up=walk?Math.max(0,swing*i):0,x=i*5+round(side*up*3),y=-5-round(up*(run?7:5))
+  b(x-3,y-5,6,8,1);b(x-3+round(up*2),y,7,4,2);r(x-3,y,6,1,4)
+  if(up>.3)b(x-3,y-3,6,3,3)
+ }
+ Y+=sit-rise
+ b(-9,-19,18,14,2);r(-10,-10,20,5,1);r(-8,-18,6,10,3);r(-8,-8,16,1,3)
+ const t=side*3
+ r(t-4,-17,7,10,1);r(t-3,-16,5,7,2);r(t-1,-15,1,6,12);r(t-3,-13,5,1,12)
+ for(let j of [-9,6]){b(j,-18,4,9,2);r(j,-18,4,2,3)}
+ r(-7,-20,15,3,10);r(-5,-18,10,1,11)
+ if(walk||id==='idle')bag(-17,-15)
+ if(run)limb(-6,-16,-13,-12+round(swing*3))
+ else if(!sleep){limb(-7,-16,-12,-12);limb(-12,-12,-7,-10)}
+ limb(7,-16,walk?11+round(swing*3):10,-10)
+ const shift=side*(walk||exam?5:2),nod=talk&&[8,9,10,16,17,18,31,32].includes(f)?2:0
+ X+=shift;Y+=nod-(shock?2:0)
+ // Stepped silhouette, silver hair, warm face and split beard
+ function band(y,half,h,col,dx=0){r(-half+dx,y,half*2,h,col)}
+ for(let [y,w,h] of [[-41,5,1],[-40,8,2],[-38,10,2],[-36,12,3],[-33,13,9],[-24,11,3],[-21,8,2],[-19,5,2]])band(y,w,h,1)
+ for(let [y,w,h] of [[-40,5,2],[-39,7,3],[-37,9,4],[-35,11,5],[-32,12,7],[-25,10,3]])band(y,w,h,4)
+ band(-39,5,2,5);band(-37,8,4,5);band(-35,10,6,5)
+ r(-8,-36,6,3,7);r(-5,-38,7,3,7);r(-1,-39,5,2,7);r(-10,-34,3,6,7)
+ const u=side*3
+ r(u-8,-33,16,10,9);r(u-7,-34,13,10,8);r(u-5,-35,9,3,8)
+ r(u-8,-27,16,6,5);r(u-6,-24,12,5,5);r(u-3,-20,6,2,4)
+ r(u-7,-27,5,4,7);r(u+2,-27,5,4,6);r(u-5,-24,8,3,6);r(u-3,-21,4,2,6)
+ r(u-2,-28,5,2,9);r(u-2,-29,4,2,8)
+ const blink=sleep||f===9||f===10||talk&&nod
+ for(let i of [-1,1]){
+  let x=u+i*5-1
+  r(x-1,-33-(think&&i===1?2:0),5,2,7)
+  if(shock){b(x-1,-33,5,5,7);r(x+side,-32,2,3,1)}
+  else r(x+(think&&f>14?1:0),blink?-29:-31,blink?3:2,blink?1:3,1)
+ }
+ r(u-2,-25,4,1,1)
+ if(shock){b(u-4,-26,8,8,1);r(u-3,-26,6,2,7);r(u-3,-21,6,3,11);r(13,-45,2,5,12);r(16,-40,3,2,12)}
+ Y-=nod-(shock?2:0);X-=shift
+ if(think){
+  let d=round(9*(1-hold(0,8,32,39))),x=shift+u
+  limb(-7,-14,x-4,-18+d);b(x-6,-21+d,7,5,8);b(x-7,-26+d,2,7,8);b(x-4,-22+d,11,2,8);r(x-6,-21+d,5,2,8)
+ }
+ if(exam){
+  let x=34+round(2*sin(a*2)),y=-17+round(3*Math.cos(a*2))
+  for(let [w,k] of [[3,1],[1,15]])for(let [l,m,n,o] of [[-5,-29,1,-11],[1,-11,14,-4],[14,-4,24,-5],[24,-5,x,y]])line(l,m,n,o,w,k)
+  limb(-9,-15,-6,-28);limb(7,-15,x-4,y);b(x-2,y-3,4,7,4);r(x-1,y-2,2,4,16)
+ }
+ if(shot){
+  let p=ramp(2,38),x=15-round(8*(1-ramp(0,3))),z=x+round(15*p)
+  b(x+20,-11,13,1,5);b(x+18,-13,4,5,11);b(x,-16,19,11,7);r(z+2,-15,16-round(15*p),9,15)
+  for(let j=3;j<19;j+=4)r(x+j,-16,1,3,1)
+  b(z-10,-12,11,3,5);b(z,-15,2,9,3);b(z-11,-14,2,7,11);b(x-2,-18,2,15,15)
+  limb(-6,-14,z-12,-11);limb(8,-14,x+6,-4)
+  if(!solo){b(41,-51,31,4,2);r(42,-50,9+round(20*p),2,15);cross(73,-18-f%15,15)}
+ }
+
+ if(sleep){
+  b(-22,-26,44,19,17);r(-22,-26,44,4,15);r(-21,-26,42,1,16)
+  for(let j=0;j<2;j++){let y=-46-j*6-round(2*sin(a));line(14+j*6,y,18+j*6,y,1,5);line(18+j*6,y,14+j*6,y+4,1,5);r(14+j*6,y+4,5,1,5)}
+ }
+ if(id==='eat'){
+  const h=(1-Math.cos(a*2))/2,x=round(20-13*h),y=round(-12-12*h)
+  b(10,-10,17,5,17);b(8,-13,21,3,16);r(11,-15,14,2,6)
+  line(x-6,y+4,x,y,2,4);b(x,y,4,2,5);r(x,y-2,4,2,12);limb(-7,-14,x-6,y+4)
+ }
+ if(id==='light'){
+  let y=-11-round(12*hold(2,12,30,39));limb(8,-16,19,y-5);b(16,y-4,7,4,14);b(14,y,11,11,13);r(15,y+1,9,8,f>8?12:3)
+  if(f>8){r(18,y+3,3,6,7);cross(30,y+round(sin(a)*3),12)}
+ }
+ if(['pour','cup','wipe','write','chat'].includes(id)){
+  b(-15,-6,talk?76:53,5,14);r(-15,-6,talk?76:53,2,12)
+  if(id==='write'){
+   b(8,-10,22,5,6);r(17,-10,1,5,13);let x=12+f%13;line(x,-9,x+6,-23,2,12);limb(8,-16,x+2,-14)
+  }else if(id==='pour'){
+   mug(23,-15,false,17);let u=round(6*hold(0,8,29,39));limb(7,-17,14,-19-u)
+   b(14,-24-u,8,13,17);r(14,-23-u,2,8,15);b(21,-23-u,6,3,17)
+   if(f>=8&&f<30)r(26,-25,2,3,12)
+  }else if(id==='wipe'){
+   mug(16,-9,false);let y=-12+round(3*sin(a*3));limb(7,-14,15,y);b(14,y-2,9,5,5);r(15,y-2,4,4,7)
+  }else{
+   let y=talk?-7:-7-round(8*hold(6,17,19,30)),x=talk?34:20
+   if(!talk)limb(7,-16,x-2,y-4)
+   if(!talk&&f>=16&&f<21)b(x,y-6,10,7,5);else mug(x,y,!talk&&f<20)
+  }
+ }
+ if(id==='bench'){let x=16-round(44*hold(5,22,44,46));bag(x,-13);if(f<24)limb(x>0?6:-6,-14,x+6,-16)}
+ if(id==='sit'){bag(-27,-12);limb(6,-14,12,-10);r(17,-28,3,1,5);r(20,-30,2,1,5)}
+ if(id==='bye'){let x=18+round(5*sin(a*3));limb(9,-15,x,-29);b(x-2,-34,5,6,8)}
+ return out
+}
+function pixels(ctx,buf){
+ const im=ctx.createImageData(128,76)
+ buf.forEach((k,i)=>{if(k)im.data.set(rgba[k],i*4)})
+ ctx.putImageData(im,0,0)
 }
 function pose(kind,p){
- const skin='#edab76',coat='#424052',hair='#fff2d2',walk=kind==='walk',surprise=kind==='meet'&&p>.16,listen=kind==='listen'
- const a=p*Math.PI*2,lean=listen?3:0,bob=walk?Math.round(2*Math.abs(Math.sin(a))):0
- r(-15,-1,34,2,'#ba875c')
- for(let sign of [-1,1]){
-  let lift=walk?Math.max(0,sign*Math.sin(a)):0,foot=walk?Math.round(-sign*8*Math.cos(a)):sign*5
-  let knee=3+Math.round(lift*9+foot*.4),height=-3-Math.round(lift*7)
-  let leg=[[sign*3,-15-bob],[knee,-9-lift*5],[foot,height]]
-  strokePx(leg,6,ink);strokePx(leg,3,sign>0?'#736369':'#564957');box(foot-2,height,8,3,'#754734')
- }
- c.save();c.translate(0,-bob)
- box(-10,-24,20,10,coat);box(-8,-30,18,10,coat);box(-5,-33,16,8,coat)
- r(-7,-27,17,10,coat);r(-9,-17,20,2,'#68617a');r(-6,-30,3,13,'#705446')
- if(walk){box(-13,-21,9,8,'#a55d36');r(-10,-20,2,6,cream);r(-12,-18,6,2,cream)}
- // Far elbow and palm on the other side of the waist.
- if(!listen&&!["inject","eat","think"].includes(kind)){strokePx([[8,-28],[16,-23],[10,-19]],6,ink);strokePx([[8,-28],[16,-23],[10,-19]],4,'#665b71');box(9,-21,4,4,skin)}
- c.save();c.translate(lean,surprise?-1:0)
- box(1,-42,19,15,hair);box(5,-45,12,4,hair);r(3,-41,15,6,hair)
- box(8,-38,14,12,skin);r(7,-40,10,4,hair);r(5,-37,5,8,hair)
- box(6,-34,4,5,skin);r(10,-28,13,6,hair);r(12,-22,8,2,hair)
- r(21,-32,4,3,skin);r(11,-31,3,2,'#d57559')
- if(surprise){
-  for(let x of [12,19]){box(x,-38,5,6,'#fff');r(x+(p<.23?1:3),-36,2,4,ink);r(x,-41,5,1,ink)}
-  box(15,-29,9,p<.25?5:9,'#5d2536');r(17,p<.25?-26:-22,6,2,'#ef806f');r(16,-29,7,2,'#fff')
-  r(29,-44,3,7,'#c73d32');r(29,-35,3,3,'#c73d32')
- }else if(kind==='think'){
-   strokePx([[15,-37],[20,-39]],2,ink);r(p>.4?19:16,-36,3,3,ink);r(17,-28,5,1,ink)
- }else if(kind==='sleep'){r(16,-33,6,1,ink);r(18,-28,3,2,ink)
- }else{r(15,-37,6,2,hair);r(19,-35,2,3,ink);r(17,-28,5,1,ink)}
- c.restore()
- if(kind==='think'){
-  const lift=Math.min(1,p*5,(1-p)*7),dy=Math.round((1-lift)*9+Math.sin(a*3))
-  const arm=[[-5,-28],[1,-13],[16,-18+dy]]
-  strokePx(arm,7,ink);strokePx(arm,5,'#59576b')
-  c.save();c.translate(0,dy)
-  // Thumb against cheek, forefinger running along the jaw.
-  box(12,-22,9,6,skin);box(10,-29,3,9,skin);box(14,-23,13,3,skin)
-  r(12,-22,8,3,skin);r(15,-23,10,1,'#ffd19b');r(18,-18,3,1,'#b56a49')
-  c.restore()
- }else if(kind==='inject'){
-  const x=Math.round(8*Math.max(0,1-p/.055)),z=Math.round(17*Math.min(1,p/.94))
-  c.save();c.translate(-x,0)
-  box(45,-15,13,1,'#c9e3df');box(43,-17,5,5,'#d87256')
-  box(21,-20,23,11,'#fff6de');r(23+z,-19,20-z,9,'#8ccfd5')
-  for(let j=25;j<43;j+=4)r(j,-20,1,3,ink)
-  box(10+z,-16,12,3,'#badbd7');box(22+z,-19,2,9,'#438491');box(19,-22,2,15,'#8fc3c6')
-  box(9+z,-19,2,9,'#ce563c')
-  for(let arm of [[[8,-24],[17,-8],[31,-7]],[[-4,-28],[-6,-15],[7+z,-15]]]){
-   strokePx(arm,6,ink);strokePx(arm,4,coat);let [u,v]=arm[2];box(u-2,v-2,5,5,skin)
-  }
-  c.restore()
- }else if(kind==='eat'){
-  let f=(1-Math.cos(a*2))/2,x=34-Math.round(11*f),y=-15-Math.round(13*f)
-  box(25,-12,20,5,'#699ba0');box(23,-15,24,3,cream);r(27,-17,16,3,'#e48a40')
-  let arm=[[-4,-28],[0,-15],[x-10,y+5]]
-  strokePx(arm,7,ink);strokePx(arm,5,coat);strokePx([[x-10,y+5],[x,y]],2,ink)
-  box(x-12,y+3,5,5,skin);box(x-2,y,6,2,'#94c7c5');r(x-1,y-2,4,2,'#e88e3c')
- }else if(listen){
-  const tx=44+Math.round(3*Math.sin(a*2)),ty=-24+Math.round(4*Math.cos(a*2))
-  strokePx([[11,-32],[14,-20],[21,-12],[30,-10],[36,ty+5],[tx,ty]],3,ink)
-  strokePx([[11,-32],[14,-20],[21,-12],[30,-10],[36,ty+5],[tx,ty]],1,'#6ab7b6')
-  for(let arm of [[[7,-24],[24,-18],[tx-4,ty]], [[-3,-28],[-1,-21],[10,-32]]]){
-   strokePx(arm,6,ink);strokePx(arm,4,'#59576b');let [x,y]=arm[2];box(x-2,y-2,5,5,skin)
-  }
-  box(tx-1,ty-3,4,7,'#a1cacc');r(tx,ty-1,2,3,ink)
- }else{
-  let arm=[[-4,-28],[-14,-24],[-5,-19]]
-  strokePx(arm,7,ink);strokePx(arm,5,'#57536a');box(-7,-21,6,4,skin)
- }
- c.restore()
+ const dir=kind==='idle'?0:1
+ const buf=renderSprite(kind,Math.floor(p*40)%40,dir,true)
+ pixels(spriteCtx,buf);c.imageSmoothingEnabled=false
+ c.drawImage(spriteCanvas,-(['eat','write','light','wipe','cup','pour'].includes(kind)?53:64),-62)
 }
-function closeup(kind,p,flip=false,e={fee:1}){
- box(91,54,218,111,'#fbe2ad');r(92,137,216,27,'#cea36c')
- c.save();c.translate(200,153);c.scale(flip?-2:2,2)
- if(['listen','meet','inject'].includes(kind)){
-  let gap=kind==='listen'?52:kind==='meet'?74:68
-  c.translate(-gap/2,0);c.save();c.translate(gap,kind==='inject'&&p<.16?-Math.round(3*Math.sin(p/.16*Math.PI)):0);resident(e.fee?1:2,kind==='inject');c.restore()
- }else c.translate(kind==='eat'?-15:-6,0)
- pose(kind,p)
- if(kind==='sleep'){
-  box(-14,-24,40,25,'#507a82');r(-13,-22,38,3,'#9ac9b7')
-  for(let j=0;j<2;j++){let x=29+j*9,y=-34-j*8-Math.round(2*Math.sin(p*6.28));strokePx([[x,y],[x+6,y],[x,y+6],[x+6,y+6]],2,ink)}
- }
- c.restore()
+function closeup(kind,p,flip=false,e={}){
+ box(71,32,256,152,'#fbe2ad');r(71,155,256,29,'#cea36c')
+ pixels(spriteCtx,renderSprite(kind,Math.min(39,Math.floor(p*40)),flip?-1:1))
+ c.imageSmoothingEnabled=false;c.drawImage(spriteCanvas,71,32,256,152)
 }
-
+const spriteCanvas=document.createElement('canvas')
+spriteCanvas.width=128;spriteCanvas.height=76
+const spriteCtx=spriteCanvas.getContext('2d')
 let talk=true,company=true
 function tavern(k,p,msg){
  const morning=t<780,wood='#713e31',gold='#ffc677'
@@ -423,7 +473,7 @@ function tavern(k,p,msg){
  for(let x=20;x<390;x+=24)r(x,139,3,30,'#94563a')
  for(let x of [55,145,255,345]){box(x-4,172,8,30,wood);box(x-18,164,36,10,'#e8ac6a')}
  const guest=['cup','chat'].includes(k)
- c.save();c.translate(guest?142:180,137);c.scale(1.45,1.45);pose(guest&&talk&&k==='chat'?'think':'idle',p);c.restore()
+ c.save();c.translate(guest?142:180,137);c.scale(1.45,1.45);pose(k==='light'?'light':k==='close'?'wipe':k==='bar'?'pour':guest&&talk&&k==='chat'?'think':'idle',p);c.restore()
  if(guest||k==='officer'){actor(257,154,guest?1:2,0,4);if(guest){box(231,89,50,5,'#654369');box(242,76,28,11,'#654369')}}
  if(k==='officer'){box(239,86,36,7,ink);r(254,87,6,5,gold)}
  if(morning){box(93,104,32,21,wood);r(107,107,5,15,cream);r(102,112,15,5,cream)}
@@ -498,7 +548,7 @@ function frame(){
  const events=quiet?[]:patients,done=events.filter(e=>t>=e[0]+10)
  if(k==='square')square(p,msg)
  else if(['morning','bar','cup','chat','officer','light','close'].includes(k))tavern(k,p,msg)
- else if(k==='think'){indoor('book',p,'');closeup('think',p);bubble(200,51,msg)}
+ else if(k==='think'){indoor('book',p,'');closeup('think',p);bubble(200,31,msg)}
  else if(['wake','eat','prep','guest','sleep','book'].includes(k)){
   indoor(k,p,msg)
  }else{
@@ -518,7 +568,7 @@ function frame(){
    if(t<a){r(h-1,69,2,4,'#ff6248');r(h-1,74,2,1,'#ff6248');if(k==='meet'&&p<.5)sx=h}
   }
   if(k==='meet'||k==='listen'){
-   closeup(k,p,false,{fee:m<1090?1:0});bubble(200,51,msg)
+   closeup(k,p,false,{fee:m<1090?1:0});bubble(200,31,msg)
   }else if(k==='heal'){
    let [,,,hp,gain,fee]=events.find(e=>e[0]===m)
    treatment({hp,gain,fee},p)
@@ -564,21 +614,12 @@ function tick(now){
 frame()
 setInterval(()=>tick(performance.now()),33)
 
-const names=['扶腰行走','发现伤者','听诊','打针','吃饭','睡觉','思考']
+const names=moves.map(m=>m[1])
 let preview=false,chosen=-1,clockMs=0,frozen=false
-const surface=document.createElement('canvas')
-surface.width=400;surface.height=216
 function sample(target,i){
- c=surface.getContext('2d')
- r(0,0,400,216,'#fbe2ad')
- const cycle=[1400,2400,3100,5500,3000,4000,3400][i],p=clockMs%cycle/cycle
- if(i<3)closeup(['walk','meet','listen'][i],p,i<2&&Math.floor(clockMs/cycle)%2===1)
- else if(i===3)treatment({hp:48,gain:15,fee:1},p)
- else closeup(['eat','sleep','think'][i-4],p)
- const out=target.getContext('2d')
- out.imageSmoothingEnabled=false
- out.drawImage(surface,92,54,216,111,0,0,432,222)
- c=world
+ const [id,label,duration]=moves[i],out=target.getContext('2d')
+ pixels(spriteCtx,renderSprite(id,Math.floor(clockMs/(duration*25))%40,id==='idle'?0:1))
+ out.imageSmoothingEnabled=false;out.fillStyle='#eee9db';out.fillRect(0,0,384,228);out.drawImage(spriteCanvas,0,0,384,228)
 }
 function gallery(){
  if(chosen<0)tiles.forEach((el,i)=>sample(el,i))
@@ -590,7 +631,7 @@ function choose(i){
 }
 const tiles=names.map((name,i)=>{
  let button=document.createElement('button'),tile=document.createElement('canvas')
- tile.width=432;tile.height=222;button.append(tile,name);button.onclick=()=>choose(i);$('#grid').append(button);return tile
+ tile.width=384;tile.height=228;button.append(tile,name);button.onclick=()=>choose(i);$('#grid').append(button);return tile
 })
 function toggle(){
  preview=!preview;$('#daily').hidden=preview;$('#poses').hidden=!preview
