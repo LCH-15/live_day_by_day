@@ -109,11 +109,18 @@ function renderSprite(id,f,dir=1,solo=false){
   limb(-9,-15,-6,-28);limb(7,-15,x-4,y);b(x-2,y-3,4,7,4);r(x-1,y-2,2,4,16)
  }
  if(shot){
-  let p=ramp(2,38),x=15-round(8*(1-ramp(0,3))),z=x+round(15*p)
+  const p=ramp(2,38),x=15-round(8*(1-ramp(0,3))),z=x+round(15*p)
+  // Far arm behind the barrel. The fingers hook over its top edge.
+  const grip=x+11
+  limb(8,-16,grip,-18,[x+3,-20],false)
   b(x+20,-11,13,1,5);b(x+18,-13,4,5,11);b(x,-16,19,11,7);r(z+2,-15,16-round(15*p),9,15)
   for(let j=3;j<19;j+=4)r(x+j,-16,1,3,1)
-  b(z-10,-12,11,3,5);b(z,-15,2,9,3);b(z-11,-14,2,7,11);b(x-2,-18,2,15,15)
-  limb(-6,-14,z-12,-11);limb(8,-14,x+6,-4)
+  b(z-10,-12,12,3,5);b(z,-15,2,9,3);b(z-11,-14,2,7,11);b(x-2,-18,2,15,15)
+  b(grip-4,-21,3,5,4)
+  b(grip-1,-20,6,6,8);r(grip,-20,4,1,6)
+  r(grip+1,-16,1,2,9);r(grip+3,-16,1,2,9)
+  // Near elbow under the syringe, palm pressed against the plunger.
+  limb(-6,-14,z-14,-11,[0,-6])
   if(!solo){b(41,-51,31,4,2);r(42,-50,9+round(20*p),2,15);cross(73,-18-f%15,15)}
  }
 
