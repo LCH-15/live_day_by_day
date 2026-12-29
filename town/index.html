@@ -1,181 +1,12 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Lyon 的一天</title>
-<style> @media(max-width:640px){nav input{order:5;flex-basis:100%}main{margin:8px auto}header b{font-size:15px}nav{justify-content:space-between}}
-*{box-sizing:border-box;border-radius:0}body{margin:0;background:#191f25;color:#eee8d5;font:15px/1.6 monospace,sans-serif}main{width:min(1100px,96%);margin:3vh auto}header,footer,nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}b,time{color:#ffda89;font-size:19px}button,select{background:#303941;border:1px solid #596166;color:inherit;padding:6px 10px;font:inherit;cursor:pointer}button:hover{background:#485050}section{position:relative}canvas{width:100%;display:block;image-rendering:pixelated}span{position:absolute;transform:translate(-50%,-100%);background:#fff4d6;color:#282831;padding:4px 9px;border:2px solid #282831;white-space:nowrap;font-size:clamp(11px,1.5vw,16px)}span:after{content:'';position:absolute;left:48%;bottom:-6px;border:5px solid transparent;border-top-color:#fff4d6;border-bottom:0}input{flex:1;min-width:90px;accent-color:#ebbc71}article{border-block:1px solid #465054;padding:12px 0}small{color:#b6c4c6;font-size:14px}pre{white-space:pre-wrap;font:inherit;max-width:46em;margin:auto;padding:20px 0}summary{cursor:pointer} @media(max-width:600px){header,footer,nav{gap:6px}body,small{font-size:12px}button,select{padding:4px}}
-#grid:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px}#grid button{padding:0 0 7px}#grid canvas{margin-bottom:7px}#big{max-width:820px;margin:auto}#open{color:#ffda89}#poses nav{justify-content:center}</style><main><header><b>晚灯 · 医者的一天</b><div style="flex:1">Lyon　78 岁</div><button id=open>动作预览</button></header><div id=daily><header><select id=mode aria-label="情景"><option>街头遇诊</option><option>平安夜巡</option></select><button id=roll>换一天</button><button id=square>喷泉广场</button><button id=bar>晚灯酒馆</button><button id=comp>广场 · 有人陪</button><button id=cup>米欧 · 翻杯谈心</button></header>
-<section><canvas width=400 height=216></canvas><span hidden></span></section>
-<nav><time></time><button id=play>暂停</button><input id=seek type=range min=360 max=1800 aria-label="时间"><button id=speed>1×</button><button id=shot>看治疗</button><button id=next>下一段</button></nav>
-<article><div id=status></div><small id=record></small></article><footer><small id=stats></small></footer><details><summary>人物小传与交互设定</summary><pre># Lyon「教皇」｜最后一杯
-
-我在这个镇子上做了四十六年的医生，倘若算上替人排解婚姻上的烦恼、调停邻里间的纠纷，以及劝说那些一心想要离家出走的年轻人至少吃完晚饭再走的年月，我想我大概也够资格做个神父了。镇上的人管我叫教皇，起初我还颇为惶恐，后来想想，既然上帝本人对此也没有什么意见，我便心安理得地接受了这个称呼。
-
-我有一间小酒馆，是我太太留下来的。她活着的时候，常常抱怨我把她的生意搅得一团糟，譬如有位先生刚在她那里要了第二杯威士忌，转头便被我告知，考虑到他那颗不大争气的心脏，往后的日子最好都喝白开水。不过她自己也好不到哪里去，镇上那些失了业的、失了恋的，或是单纯不愿意回家面对太太的可怜人，往往能在她那里坐上整整一个晚上，而我们所得到的报酬，通常只有一声诚恳的道谢。
-
-托她的福，我们一辈子也没攒下什么钱，倒是有幸知道了这座小镇上几乎所有人的秘密。
-
-如今酒馆归我一个人照管。白天我在里面给人看病，傍晚背上药箱出门走走，等到街上的煤气灯亮起来，再回去招呼那些结束了一天工作的人们。偶尔碰见几个不愿意开口的客人，我便学着太太从前的样子，在他们面前倒扣一只空杯子，告诉他们，什么时候愿意说了，就把杯子翻过来。
-
-我很喜欢傍晚出门的这段时间。一个人上了年纪，总得给自己找些非出门不可的理由，否则便很容易在一把舒服的扶手椅里度过余生。何况总有那么几个固执的家伙，宁愿在床上躺上三天，也不肯花一枚硬币来瞧瞧医生。每当我对此表示不满，他们便会十分愉快地指出，我本人已经有将近十年没有接受过一次像样的身体检查了。
-
-近来我的腿脚愈发不中用了，走到喷泉广场时，往往得坐下来歇上好一阵子。好在那儿总有几个熟人，肯花上一点时间陪我谈谈天气、今年的收成，以及那些早已被我们翻来覆去讲过无数遍的陈年旧事。有时候他们也会说起我的太太，这通常是我一天当中最不愿意看表的时候。
-
-昨天夜里，送走最后一位客人以后，我照例擦干净柜台，检查门窗，清点钱匣里那几枚少得可怜的硬币。正准备上楼睡觉，却发现靠窗的桌子上还倒扣着一只空杯子。
-
-我走过去坐了下来，心想，倘若太太还在，她一定有办法对付一个像我这样，明明满腹牢骚，却又坚持声称自己过得十分不错的老头。
-
-我把杯子翻了过来。
-
-“亲爱的，”我说，“今天我又在广场上碰见了几个你的老朋友。他们都说我把酒馆经营得很好。”
-
-“不过，关于这一点，我想我们最好还是先看看账本。”
-
-01　人物与社区分工
-
-Lyon，男，78 岁，行医 46 年，丧偶，独居。镇民叫他“教皇”。他没有正式教职，却保留了听人倾诉、替人守密、临别送一句祝福的习惯。弯背、白胡子、黑长衣，走路双手扶腰。药箱上那条肩带是亡妻缝的，磨破了也只许补，不肯换。
-
-他最怕的是有人走到门口，又觉得自己不该打扰。为此，他把住宅前厅重新开成酒馆。来看病的人不用先点单，想找人说话的人也不用先承认自己过得不好。
-
-| 场所 | 居民来做什么 | Lyon 做什么 | 对应结果 |
-
-| 酒馆前厅 | 歇脚、喝东西、等朋友 | 点灯、倒饮品、给人留座 | 自愿消费，完成一次休息恢复少量体力 |
-| 屏风后的诊间 | 求医、复查 | 检查、治疗、登记回访 | 恢复健康，消耗药包 |
-| 靠窗的两人桌 | 安静坐着，或翻杯示意想聊聊 | 放下手里的活，听完再问是否需要建议 | 完成谈心可改善心情，建立单向好感 |
-| 村道、集市、木桥 | 报信、偶遇、接受出诊 | 主动寻找没来求医的人 | 与诊间共用库存和每日治疗次数 |
-| 喷泉广场 | 散步、讲故事、坐一会儿 | 坐下休息，也可以接受别人关心 | 恢复 Lyon 自己的体力与心情 |
-
-酒馆暂名「晚灯」，与家共用建筑。舞台演出交给音乐剧演员，正餐由食堂供应，Lyon 只卖简单饮品。即使没有节目，酒馆也照常开门。
-
-02　性格怎样改变行为
-
-| 性格 | 看得见的行为 | 对决策的影响 |
-
-| 细心 | 平日单手扛筐的人，今天双手捧着空筐。他会停下来问“哪只手？” | 发现异常先询问，不擅自读取隐私或直接治疗 |
-| 嘴硬心软 | 对方翻空口袋，他把账本合起来 | 贫富不参与排序；没钱也能看病 |
-| 有分寸 | 杯口朝下，他只添清水，不追问 | 拒绝谈话后当晚不再主动邀请。本人重新翻杯可再申请 |
-| 守约 | 把次日要见的名字写在袖口 | 下午先兑现回访承诺，急事结束后再续上原路线 |
-| 好强 | 自己走累了，却说“我在等灯亮” | 体力不足照常休息，不靠台词跳过消耗 |
-| 念旧 | 每晚点灯前擦一遍妻子惯用的杯子 | 偶尔在广场讲起妻子。邻居愿意听时，Lyon 也能得到安慰 |
-
-03　六项通用属性
-
-| 属性 | 字段 | 初始 | 变化和用途 |
-
-| 健康值 | stats.health | 60 | 每个生活日结束 −0.7。低于 20 停止独自出诊并求助，归零停止行动。不能给自己刷治疗 |
-| 体力值 | stats.energy | 70 | 午睡 +10，夜巡出门 −15，治疗 −5，深谈 −3，广场坐满 20 分钟 +5，完整夜眠 +30 |
-| 饱腹值 | stats.satiety | 70 | 每天自然 −25，每顿实际吃完普通家常饭 +10。低于 20 优先补餐。食堂餐按对方规则替代同一顿 |
-| 心情值 | stats.mood | 60 | 首次兑现回访 +2，首次缺药未能接诊 −3，被邻居陪伴 +5。低于 30 暂停发起深谈，仍能接诊 |
-| 资金 | stats.money | 30 币 | 饮品每杯收入 1 币，成功治疗最多收 1 币。进货按实际交付扣款，不透支 |
-| 好感度 | relations[target_id].affinity | 陌生人 50 | 按方向分别保存。若双方已有约定则沿用。好感影响是否愿意倾诉，不影响谁先看病 |
-
-除资金外均限制在 0–100。资金非负，保留两位小数。旧版“精力”统一为体力值，“归属、舒适”由具体互动反馈体现，睡眠按分钟记录。声望是人物背景，不再作为第七项基础数值。药包、杯数、回访和当日服务记录属于库存或事件。
-
-好感的方向　米欧愿意向 Lyon 说起魔法，判断的是“米欧对 Lyon”的好感。Lyon 愿意对米欧讲起妻子，读的是反方向。已有角色的初值不被默认值覆盖。若旧资料对同一方向有冲突，以评价者本人确认的值为准。
-
-04　一天的安排
-
-| 时间 | 活动 | 允许的互动 |
-
-| 06:00–07:00 | 起床、洗漱、早餐 | 阅读夜间留言，先处理紧急报信 |
-| 07:00–08:00 | 清点药包、饮品和病簿 | 缺货则向杂货铺或物流询价；找不到药包会托腮思考 |
-| 08:00–11:30 | 酒馆开早门，后间坐诊 | 前厅免费候坐，供应茶水；每次只接一位患者 |
-| 11:30–13:00 | 午饭、午睡 | 12:00 起睡满一小时恢复 10 体力；明确的紧急呼叫可唤醒 |
-| 13:00–16:30 | 按病簿上门回访、采购 | 无回访时留店整理药柜，门口挂出当前位置 |
-| 16:30–17:30 | 提前吃晚饭、准备晚间营业 | 可到失味食堂吃饭。挂出巡村路线和预计回店时间 |
-| 17:30–19:00 | 背箱巡村 | 酒馆 → 集市 → 木桥 → 河岸 → 喷泉。遇伤停步，处理后接续原路线 |
-| 19:00–20:00 | 喷泉广场休息 | 原则上不组织活动。路过的人可坐下、说话、递一杯水。迟到则缩短停留 |
-| 20:00–20:30 | 步行回店、点灯 | 先核对门口留言和余药，再翻转营业牌 |
-| 20:30–22:30 | 酒馆开晚门 | 接待晚归者、卖饮品、私下谈心、临时看病。22:10 后不新开完整谈话 |
-| 22:30–23:00 | 收杯、对账、写明日回访名单 | 处理未完成预约，归还寄存物品 |
-| 23:00–次日 06:00 | 睡眠 | 睡满 420 分钟 +30 体力；被打断按实际分钟折算并向下取整 |
-
-居民怎么找到他　门外木牌随实际位置切换“在店／出诊／巡村／喷泉／休息”。外出时普通访客可留姓名和方便见面的时间；紧急情况可请知情者带路。酒馆无人时不能自动卖酒、收钱或治疗。广场和许愿池是否同一地点待地图确认，未确认前保留两个地点。
-
-05　服务、收益和触发条件
-
-A　治疗｜白天坐诊、沿街救助、晚间接诊
-
-- 居民主动求助、他人报信或 6 格内发现明显伤情时响应。低于 60 健康值且有可见异常也可主动询问。夜间无灯视野降至 3 格。距离为横纵格差之和，隔墙不能治疗。
-- 到相邻 1 格内确认意愿，询问和听诊各 3 分钟。Lyon 健康值至少 20、体力值至少 5、有药包和听诊器，对方存活、未满血且当天未被治疗，才可开始。健康值 ≥60 且无伤情只询问。
-- 治疗占 10 游戏分钟。开始时预留 1 包，完成后体力 −5、药包 −1。0＜健康值＜20 恢复 20，其他符合条件者恢复 15，最高 100。治疗前重伤或治疗后仍低于 60，登记次日回访。
-- 每人每天限一次，所有地点共用记录。成功后对方有 1 币则付 1 币，余额不足免费。拒绝、失联、取消或未产生治疗效果时释放预留，不扣药、不收费。健康归零由系统处理。
-- 回访时先问上一处伤情。已康复直接结案，不消耗药包。未见到本人则保留待办，不算履约。
-
-B　酒馆｜休息、点单与结账
-
-| 行为 | 触发与代价 | 结果 |
-
-| 安静坐坐 | 营业中有空位，坐满 20 分钟，无需消费 | 来客体力 +3，每人每天一次。与职业自带的同段休息恢复取其一 |
-| 点饮品 | 客人主动点单、有货、余额至少 1 币 | 交付后客人 −1 币，Lyon +1 币，库存 −1。免费清水不记销售 |
-| 说两句 | 双方空闲，同桌交谈满 5 分钟 | 来客心情 +2，每人每天一次。转为深谈时计入当天的谈心总额 |
-| 翻杯深谈 | 客人明确愿意，Lyon 空闲、体力至少 3、心情至少 30，剩余营业时间至少 20 分钟 | 连续倾听 20 分钟后，Lyon 体力 −3；来客当日谈话累计心情增益补足至 +8，对 Lyon 好感 +3 |
-| 不想说了 | 客人将杯口重新扣下或因急救中断 | 当即停止，保留已完成的短聊效果。未完成的深谈不扣体力、不发放额外收益 |
-
-一只空杯子　杯子是私人谈话的邀请。客人可以直接请求，也可以在心情＜40、对 Lyon 好感≥40 且没有待办时自主选择翻杯。好感不足仍可主动开口。Lyon 每晚最多完成两次深谈，每名来客一天最多一次。谈话无需点酒，喝酒本身不加健康或心情。只记“愿意下次再聊”这样的约定，不将谈话内容写入公共日志。
-
-酒馆如何维持　前厅暂设 4 个座位，其中靠窗两座供私人谈话。初始饮品 6 份，上限 6 份。试算进价每份 0.5 币，卖价 1 币，确认到货后才付款。药箱最多 3 包，白天用掉的药晚上不刷新；补给依赖仓库实有库存。营业、治疗与深谈由同一人完成，不能同时接三份工作。
-
-C　喷泉｜轮到别人照顾他
-
-巡村结束后，Lyon 把药箱搁在脚边。连续坐满 20 分钟，体力 +5，每天一次。路人可在 1 格内发起闲聊；若 Lyon 愿意谈，对方陪坐满 10 分钟，Lyon 心情 +5、Lyon 对陪伴者好感 +2，每晚最多一次。没有人来时仍可独自休息。
-
-普通看诊请求先约晚间回店，重伤和明确急症例外。若因救助错过整段休息，直接回店，不能补领恢复。广场不收钱，没有范围加成，也不会要求居民定时集合。
-
-D　同一时间出现多项请求
-
-1. 自身失去行动能力、患者撤回同意或目标失效时先终止相关操作。
-2. 已开始的治疗继续完成。此时再来重伤者，先请旁人协助。其他动作允许被紧急求助打断。
-3. 紧急求助优先，其次是到场待诊者、已约回访、谈话与普通点单。同级伤者按健康值由低到高、可达路径由短到长、角色编号排序。到店消费不插队。
-4. 夜巡出门须有 15 体力，不足时先休息并挂出“在店”。出门只扣一次。缺药时可检查、登记和求援，不生成虚假治疗结果。
-5. 每天 06:00 重置当日服务次数。库存、资金、好感、未完成回访保留。跨日服务按完成时间记账，每个事件只结算一次。
-
-06　与其他十位角色的关系
-
-依据第一周同学资料拟定，以下会面与结果仍需联调。音乐剧演员和牧人未见独立设定，暂按其他角色的记录预留。
-
-| 对象 | 触发场景 | Lyon 的回应与边界 |
-
-| 执法官布莱克 | 21:00–23:00 下班休息，21:00 后进店 | 给他留一张背靠墙的椅子。按执法官原规则坐满一小时体力 +10，不叠加通用 +3。22:30 关店，未满的时段另找去处 |
-| 规划师 | 受伤主动请求，在许愿池约见 | 确认地点后出诊。健康原始数值初始为 10，上限未确认前不直接套用百分制重伤阈值 |
-| 小偷奥托里柯丝 | 健康≤30 且医疗点可用 | 可以从酒馆后门求医。没钱免费，义工另算，不向来喝东西的执法官透露病情 |
-| 捣蛋鬼 | 恶作剧冷却结束，在同一停留点打乱杯子 | 把无关杯子复位，只有客人本人翻杯才触发谈话。按对方的好感与报警规则处理，不打断治疗 |
-| 厨师应诗蔚 | 白天健康＜40 暂停接单求医；傍晚医生到店吃饭 | 无人接诊时走厨师自己的休养分支。食堂餐按实价支付，不与家庭餐重复恢复 |
-| 机械维修师兼物流运营者 | 10≤健康＜30 到店，0＜健康＜10 请上门；药品短缺时有急件 | 先救人，后谈配送。急件另计运费，不能因为对方接单就立即增加药包 |
-| 米欧 | 销售未达标、心情＜40，夜间有空并愿意倾诉 | 她说起怕再失去魔法的事。只记录下次是否再聊，不改变销量和魔力。健康＜50 且无待办交易时另走求医 |
-| 发明家万巧玲 | 健康 20–39 主动来店；低于 20 原地呼救。19:00 有空可到广场 | 保留她的制作进度，健康≥50 且不适消失才复工。广场改为陪坐，不重复执行旧巡唱与掷骰 |
-| 音乐剧演员（待确认） | 散场后想找安静处，或后台有人摔伤 | 演员决定是否演出。Lyon 提供座位或前往后台，活动收入与医疗费分账 |
-| 牧人（待确认） | 从草场回来时擦伤，或在村外无法步行 | 确认围栏入口，请知情者引路。只处理居民，不对牲畜套用相同健康规则 |
-
-07　特殊动作、道具与对白
-
-沿用行走、发现伤者、听诊、打针、吃饭、睡觉、思考七个像素动作。治疗沿用约 5.5 秒的夸张针筒特写。新增表现建议如下。
-
-| 时刻 | 画面 | 对白 |
-
-| 晚间开门 | 他擦净最后一只杯子，点亮窗前的灯 | “还早，进来坐。” |
-| 等待倾诉 | 客人扣着杯子，他背过身慢慢擦桌子 | 不弹出追问 |
-| 客人翻杯 | 他把抹布搁下，托着下巴听 | “要我出主意，还是听你讲？” |
-| 谈话结束 | 他将杯子洗净，重新倒扣在架子上 | “好，今晚这话就留在这儿。” |
-| 广场独坐 | 药箱落地，肩膀松下来，脚尖轻晃 | “这儿风好。” |
-| 有人主动陪他 | 他挪开药箱，腾出半张长椅 | “你上回讲的那件事，后来呢？” |
-
-08　普通日验算
-
-假设三餐在家，完成一次昨日回访，午睡完整，巡村救治两人，一人付款。广场坐满 20 分钟且有人陪聊。晚上卖出 3 份饮品，完成 1 次深谈。没有当天进货或额外缺药惩罚。
-
-| 时间 | 事件 | 体力 | 心情 | 资金 | 药包 | 饮品 |
-
-| 06:00 | 起床 | 70 | 60 | 30 | 3 | 6 |
-| 13:00 | 午睡结束 | 80 | 60 | 30 | 3 | 6 |
-| 16:30 | 兑现回访 | 80 | 62 | 30 | 3 | 6 |
-| 17:30 | 出发巡村 | 65 | 62 | 30 | 3 | 6 |
-| 19:00 | 两次治疗，一次免费 | 55 | 62 | 31 | 1 | 6 |
-| 20:00 | 坐下休息，有人陪伴 | 60 | 67 | 31 | 1 | 6 |
-| 22:30 | 三份饮品、一次深谈 | 57 | 67 | 34 | 1 | 3 |
-| 次日 06:00 | 睡满七小时 | 87 | 67 | 34 | 1 | 3 |
-
-次晨健康 59.3，饱腹 75。当天现金净流入 4 币，其中 3 币来自饮品，1 币来自治疗。按试算进价，饮品毛利为 1.5 币，不含其他经营成本。若次日补满饮品，实付 1.5 币后余额为 32.5 币。居民对 Lyon 的好感与 Lyon 对陪伴者的好感按各自方向结算。
-
-建议联调的三个情景　米欧没钱也可以翻杯；布莱克坐满一小时只恢复一次体力；深谈到一半收到重伤呼叫时，Lyon 能保存谈话意愿、先去救人，回店后再询问是否继续。三个场景都不需要恢复巡唱功能。
-</pre></details></div><div id=poses hidden><nav><b id=label></b><button id=freeze>暂停动作</button></nav><div id=grid></div><div id=focus hidden><canvas id=big width=384 height=228></canvas><nav><button id=previous>上一项</button><button id=all>全部动作</button><button id=forward>下一项</button></nav></div></div></main><script>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>老医生的一天 · Lyon 的一天</title>
+<style>
+*{box-sizing:border-box}body{background:#161923;color:#f7edd5;font:16px/1.6 system-ui;margin:0}main{width:min(800px,96vw,94vh);margin:2vh auto}header,nav,footer,aside{display:flex;align-items:center;gap:10px}header{justify-content:space-between;margin-bottom:12px}strong{font-size:21px}time,small{color:#ffcf7a;font: bold 15px monospace}button{font:inherit;color:inherit;background:#282c3e;border:1px solid #44485a;padding:6px 12px;cursor:pointer}button:hover,button.on{color:#211e3b;background:#ffcf7a}nav{gap:2px}nav button{flex:1}canvas{width:100%;display:block;image-rendering:pixelated}section{padding:14px 18px;background:#252939;border-top:3px solid #ffcf7a}aside{font-size:14px;color:#9fded3;flex-wrap:wrap}p{margin:8px 0 0;min-height:3.2em}b{color:#ffcf7a;margin-right:12px}footer{margin-top:12px}input{flex:1;min-width:36px;accent-color:#ffcf7a}footer button{font-size:14px;padding:6px 9px}@media(max-width:550px){main{width:96vw}button{font-size:14px;padding:6px}footer{gap:5px}small{display:none}section{padding:12px}strong{font-size:18px}}
+</style><main><header><strong>老医生的一天</strong><span>LYON　<time></time></span></header>
+<nav><button>01　家</button><button>02　镇街</button><button>03　酒馆</button></nav>
+<canvas width=400 height=216 aria-label="老医生从家出门，在集市救治摊主，过桥去酒馆"></canvas>
+<section><aside></aside><p><b></b><span id=line></span></p></section>
+<footer><button id=play>暂停</button><input type=range min=0 step=.01 value=0 aria-label="剧情进度"><small></small><button id=next>下一动作</button><button id=again>重播</button></footer></main>
+<script>
 const $=q=>document.querySelector(q),world=$('canvas').getContext('2d');let c=world, ink='#30313d',cream='#ffe4aa'
 function r(x,y,w,h,k){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
 function box(x,y,w,h,k){r(x-1,y-1,w+2,h+2,ink);r(x,y,w,h,k)}
@@ -202,7 +33,7 @@ for(let [x,y,w,h] of [[0,81,400,22],[0,161,400,20],[45,58,22,158],[188,0,24,216]
 for(let y=0;y<216;y+=4){let x=291+Math.round(Math.sin(y/16)*3);r(x-3,y,27,4,'#476f61');r(x,y,21,4,'#49849a');r(x+rand(16),y,5,1,'#76b9bb')}
 for(let y of [80,160]){box(282,y,40,22,'#946046');for(let i=0;i<40;i+=5)r(282+i,y,4,21,'#c9905c');for(let a of [0,20])r(280,y+a,44,2,ink)}
 for(let i=0;i<22;i++)tree(i*20,rand(10)+15)
-house(21,66,70,'#a4493c',1);house(115,64,54,'#50677b');house(224,65,54,'#ad6540');house(311,66,60,'#795163')
+house(21,66,70,'#a4493c',0);house(115,64,54,'#50677b');house(224,65,54,'#ad6540');house(311,66,60,'#795163')
 house(111,237,66,'#985043');house(232,237,64,'#4e6973')
 for(let x of [5,26,83,105,162,232,261,319,377,396])for(let y of [135,154])tree(x,y-rand(6))
 for(let x of [8,30,79,98,318,365,389])tree(x,210-rand(10))
@@ -211,102 +42,6 @@ for(let [w,h,k] of [[42,26,ink],[38,24,'#c5b69a'],[32,18,'#508a99'],[21,10,'#8fd
 r(198,113,4,19,'#ab9382');r(191,116,18,4,cream);r(199,109,2,7,'#a5e2ed')
 let d=Math.max(0,Math.min(1,(t-1030)/180));r(0,0,400,216,'rgba(28,29,72,'+d*.55+')')
 for(let x of [74,176,274,327])for(let y of [79,159]){r(x,y-14,2,14,ink);box(x-2,y-18,6,7,cream);if(d){let g=c.createRadialGradient(x,y-14,1,x,y-14,23);g.addColorStop(0,'rgba(255,193,88,'+d*.7+')');g.addColorStop(1,'#ffcc5500');r(x-23,y-37,46,46,g)}}}
-let inside=false
-
-function resident(n,side=false){
- const skin='#edab76',shirt=n===1?'#b55e42':'#487788'
- for(let x of [-7,2]){box(x,-14,5,11,'#514961');box(x,-3,7,3,'#754734')}
- box(-9,-26,18,14,shirt);r(-8,-15,16,2,'#844f48')
- if(side){box(-11,-17,11,6,'#514961');box(5,-25,5,10,shirt);box(6,-17,4,4,skin)}
- else for(let x of [-12,8]){box(x,-24,4,9,shirt);box(x,-17,4,4,skin)}
- box(-10,-42,20,16,'#533637');box(-6,-45,13,4,'#533637');r(-8,-42,14,4,'#704739')
- box(side?-3:-8,-37,17,11,skin);r(-10,-39,side?10:3,10,'#533637')
- for(let x of side?[10]:[-5,4]){r(x,-34,2,3,ink);r(x-2,-30,3,2,'#cf7359')}
- if(side)r(13,-32,3,3,skin)
- r(side?10:-2,-28,4,1,ink)
-}
-function actor(x,y,n,step=0,scale=2){
- c.save();c.translate(x,y);c.scale(scale*.36,scale*.36)
- if(n)resident(n);else pose('idle',0)
- c.restore()
-}
-function treatment(e,p){
- closeup('inject',p,false,e)
- const hp=e.hp+Math.round(e.gain*Math.min(1,p/.94))
- box(152,42,49,5,'#834e41');r(153,43,Math.round(hp*.47),3,'#76b871')
- c.fillStyle=ink;c.font='bold 8px monospace';c.fillText('HP '+hp,154,40)
- for(let i=0;i<2;i++){let y=128-36*((p*2+i*.5)%1),x=287+i*10;r(x,y,8,2,'#549451');r(x+3,y-3,2,8,'#549451')}
- bubble(200,31,p<.4?'数到三就好。':'咦，已经好啦？')
-}
-function bubble(x,y,msg){
- const b=$('span');b.hidden=!msg;b.textContent=msg
- b.style.left=Math.min(74,Math.max(26,x/4))+'%';b.style.top=y/2.16+'%'
-}
-function indoor(k,p,msg){
- inside=true
- const beat=Math.floor(p*8)%2,wood='#875339',light='#e9b977',night=t>=1260&&t<1740
- r(0,0,400,216,'#472f36')
- for(let j=0;j<15;j++)for(let x=-40*(j%2);x<400;x+=80){
-  r(x,68+j*11,79,10,j%3?'#b57a51':'#ba8055');r(x+3,70+j*11,43,1,'#cb9260');r(x+6,74+j*11,2,1,wood)
- }
- r(0,0,400,65,'#dbc08c')
- for(let x=0;x<400;x+=12)r(x,0,1,65,'#d0ae78')
- r(0,58,400,9,wood);r(0,0,400,6,wood)
- for(let x of [34,178,320]){
-  box(x-3,11,50,40,wood);box(x,14,44,33,night?'#374266':'#94c9cf')
-  r(x+21,14,2,34,wood);r(x,29,44,2,wood);r(x-6,50,56,4,light)
-  if(night)r(x+6,20,3,3,cream)
-  else{r(x+4,38,11,8,'#60914e');r(x+27,34,16,12,'#85ad59')}
- }
- for(let x of [100,250]){
-  box(x,13,48,62,wood)
-  for(let j=0;j<3;j++){
-   r(x+3,17+j*17,42,15,'#452f31')
-   for(let l=0;l<4;l++){let a=x+6+l*10,b=24+j*17
-    r(a+2,b-3,3,4,cream);r(a,b,7,8,['#ad563e','#79a89d','#d9ad55'][(l+j)%3]);r(a,b+3,7,2,cream)}
-  }
-  for(let i=0;i<3;i++){box(x+2+i*15,66,13,7,light);r(x+7+i*15,68,3,2,ink)}
- }
- box(95,103,211,82,'#773f3b');r(99,107,203,74,light);r(101,109,199,70,'#a95640')
- for(let x=106;x<298;x+=9)for(let y of [112,174])r(x,y,5,2,cream)
- box(12,83,68,96,wood);box(16,87,60,82,'#fff1cc');box(24,91,44,18,'#e2ceb2')
- box(20,113,52,54,'#547d80');r(20,116,52,4,'#a4c6a9')
- for(let x of [159,232])box(x,155,7,21,wood)
- box(151,132,96,25,wood);box(151,129,96,23,light)
- box(319,100,65,70,wood)
- for(let x of [323,353])for(let y of [105,126,147]){box(x,y,26,17,light);r(x+10,y+7,6,3,wood)}
- box(344,89,19,10,'#ab5440');r(351,76,3,14,'#36523e');r(341,78,11,6,'#60914e');r(354,73,9,8,'#759b51')
- if(night)r(0,0,400,216,'#171d505e')
- if(k==='sleep'){
-  c.save();c.translate(37,130);c.scale(.8,.8);pose("sleep",p);c.restore()
-  for(let j=0;j<3;j++){let x=58+j*9,y=90-j*8-beat*2;r(x,y,6,1,cream);r(x,y+5,6,1,cream);for(let a=1;a<5;a++)r(x+5-a,y+a,1,1,cream)}
-  bubble(107,61,msg);return
- }
- let x=k==='wake'?88+Math.floor(110*p):k==='prep'?300:199
- c.save();c.translate(k==='eat'?174:x,135);c.scale(.8,.8);pose(k==='eat'?'eat':k==='wake'?'walk':'idle',p*2);c.restore()
- if(k==='eat'){
-  box(224,134,9,11,'#628d8c')
- }else if(k==='prep'){
-  box(282,132,32,19,'#814536');r(295,135,5,13,cream);r(291,139,13,5,cream);r(299,118+beat*5,6,10,'#8edacf')
- }else if(k!=='wake'){
-  box(180,134,38,14,cream);r(199,134,1,14,wood)
-  for(let j=0;j<3;j++)r(183,137+j*3,11+beat,1,wood)
-  r(208+beat*3,124,2,17,ink)
- }
- if(k==='guest'){actor(144,141,day%2+1,beat);bubble(p<.5?144:x,92,msg)}
- else bubble(x,94,msg)
-}
-
-let t=360,run=true,v=1,quiet=false
-const guests=[
- ['邮差','这封信是给您的。','又是催我去体检的？','信里夹着一片银杏叶。'],
- ['裁缝','药箱借我看一眼？','肩带别换，补两针就好。','裁缝补好了药箱肩带。'],
- ['面包师','诊费能用面包抵吗？','那我可要挑最大的。','晚饭多了一只面包。'],
- ['花匠','您那盆薄荷又活了！','我才给它办过葬礼。','窗台又多了一盆薄荷。']]
-let day=Math.floor(Math.random()*4),cat=Math.random()<.5
-const patients=[[1070,143,'摊主',48,15,1],[1105,302,'学徒',14,20,0]]
-
-// Side-view sprite in local pixel coordinates. Mirror the full pose for left-facing movement.
 const moves=[
 ['idle','待机',3.2],['walk','扶腰行走',1.6],['rush','提箱赶路',1.1],['meet','发现伤者',2.4],['listen','听诊',3.6],['inject','大针筒治疗',5.5],['think','托腮思考',3.4],['eat','吃饭',3],['sleep','睡觉',4],['light','点亮提灯',2.8],['wipe','擦杯子',2.4],['pour','倒饮品',3.2],['cup','翻杯邀请',3.4],['chat','倾听与点头',4],['sit','广场歇脚',3.6],['bench','挪箱让座',4],['write','记录回访',3.2],['bye','挥手道别',2.5]]
 const palette=['00000000','211e3b','38375c','575987','878fb8','c2cce0','fff4d9','fffdf4','f7cb96','ce826c','a94751','ef625d','ffbd54','995134','693949','54cebf','b7ffeb','488384']
@@ -464,23 +199,11 @@ function pixels(ctx,buf){
  buf.forEach((k,i)=>{if(k)im.data.set(rgba[k],i*4)})
  ctx.putImageData(im,0,0)
 }
-function pose(kind,p){
- const dir=kind==='idle'?0:1
- const buf=renderSprite(kind,Math.floor(p*40)%40,dir,true)
- pixels(spriteCtx,buf);c.imageSmoothingEnabled=false
- c.drawImage(spriteCanvas,-(['eat','write','light','wipe','cup','pour'].includes(kind)?53:64),-62)
-}
-function closeup(kind,p,flip=false,e={}){
- box(71,32,256,152,'#fbe2ad');r(71,155,256,29,'#cea36c')
- pixels(spriteCtx,renderSprite(kind,Math.min(39,Math.floor(p*40)),flip?-1:1))
- c.imageSmoothingEnabled=false;c.drawImage(spriteCanvas,71,32,256,152)
-}
 const spriteCanvas=document.createElement('canvas')
 spriteCanvas.width=128;spriteCanvas.height=76
 const spriteCtx=spriteCanvas.getContext('2d')
-let talk=true,company=true
 function tavern(k,p,msg){
- const morning=t<780,wood='#713e31',gold='#ffc677'
+ const morning=false,wood='#713e31',gold='#ffc677'
  r(0,0,400,216,'#402934')
  for(let j=0;j<19;j++)for(let x=-30*(j%2);x<400;x+=60)r(x,j*12,59,11,j<9?'#87503b':'#ab6c46')
  for(let x of [8,282]){
@@ -499,180 +222,89 @@ function tavern(k,p,msg){
   const g=c.createRadialGradient(x,52,1,x,52,50);g.addColorStop(0,'#ffcd7077');g.addColorStop(1,'#ffcd7000');r(x-50,2,100,100,g)
  }
  box(9,122,382,49,wood);box(6,116,388,17,'#ce9052')
- for(let x=20;x<390;x+=24)r(x,139,3,30,'#94563a')
- for(let x of [55,145,255,345]){box(x-4,172,8,30,wood);box(x-18,164,36,10,'#e8ac6a')}
- const guest=['cup','chat'].includes(k)
- c.save();c.translate(guest?142:180,137);c.scale(1.45,1.45);pose(k==='light'?'light':k==='close'?'wipe':k==='bar'?'pour':guest&&talk&&k==='chat'?'think':'idle',p);c.restore()
- if(guest||k==='officer'){actor(257,154,guest?1:2,0,4);if(guest){box(231,89,50,5,'#654369');box(242,76,28,11,'#654369')}}
- if(k==='officer'){box(239,86,36,7,ink);r(254,87,6,5,gold)}
- if(morning){box(93,104,32,21,wood);r(107,107,5,15,cream);r(102,112,15,5,cream)}
- let flip=talk&&(k==='chat'||k==='cup'&&p>.65)
- c.save();c.translate(211,121);if(k==='cup'&&talk&&p>.45&&p<.65){c.translate(0,-8);c.rotate(Math.PI*(p-.45)/.2)}
- box(-7,-7,14,14,cream);r(-7,flip||!guest?-7:5,14,3,wood);box(8,-4,4,7,gold);c.restore()
- if(k==='officer'||k==='close')for(let x of [62,318]){box(x,109,11,15,gold);r(x,109,11,3,cream)}
- bubble(guest&&p<.5?255:163,65,msg)
+ for(let x of [30,355]){box(x,103,10,13,gold);r(x,103,10,3,cream)}
 }
-function square(p,msg){
- map(t);box(149,152,105,10,'#a56c42');box(150,164,103,5,'#d39958')
- for(let x of [157,241])r(x,169,5,9,ink)
- c.save();c.translate(180,171);c.scale(.78,.78);pose('idle',p);c.restore()
- box(154,164,14,10,'#85442b');r(160,166,2,6,cream);r(158,168,6,2,cream)
- if(company&&t>=1150)actor(221,171,2,0,2.1)
- bubble(company&&t>=1150&&p<.5?221:180,125,msg)
+function home(){
+ r(0,0,400,216,'#864936')
+ for(let j=0;j<18;j++)for(let x=-40*(j%2);x<400;x+=80)r(x,j*12,79,11,j<10?'#dda874':'#b97448')
+ box(0,113,400,9,'#704139');box(142,13,116,82,'#784635');box(148,19,104,70,'#a4dce2')
+ for(let x=149;x<250;x+=13)r(x,59+x%12,13,18,'#70965a')
+ r(148,76,104,13,'#819e52');r(197,19,5,70,'#784635');r(148,46,104,4,'#784635')
+ for(let x of [135,243]){box(x,11,21,85,'#aa4540');r(x+5,12,5,82,'#d66951');r(x,61,21,6,cream)}
+ box(13,87,85,63,'#734134');box(10,108,102,40,cream);box(12,117,98,30,'#548c81');r(12,121,98,5,'#80bdac')
+ box(309,28,70,119,'#704035');box(315,34,58,113,'#ae6940');box(321,40,46,45,'#87503b');box(323,99,7,6,cream)
+ box(120,162,160,39,'#873c39');r(125,166,150,30,'#dfa354');r(129,169,142,24,'#b95344')
 }
-function schedule(){
- const d=guests[day]
- return [
- [360,'wake','起床','早啊，今天手指还算听话。',4],
- [390,'eat','早餐','先吃饭，再去管别人。',4],
- [430,'prep','清点药箱','一包、两包……第三包呢？',4],
- [465,'think','想一想 · 药包去哪儿了','刚才放哪儿了来着？',4],
- [480,'morning','晚灯开早门 · 柜台接诊','找到了，压在病簿底下。',3],
- [535,'guest',d[0]+'来访',[d[1],d[2]],7],
- [610,'book',d[3],'下午去看看昨天扭脚的孩子。',4],
- [690,'eat','午饭','又把盐当成糖了……',4],
- [720,'sleep','午睡','就眯五分钟。',4],
- [780,'walk','出门回访','糟了，睡了整整一小时。',4],
- [830,'visit','回访 · 昨天扭脚的孩子',['还疼吗？','不疼啦，能跳给您看！'],6],
- [900,'fun',cat?'偶遇 · 小猫跟了一路':'偶遇 · 喷泉边的邻居',cat?['喵！','药箱里真没有鱼。']:['教皇，坐一会儿吧。','这把椅子还给我留着呀。'],6],
- [960,'back','回家','今晚早点出门。',3],
- [990,'eat','晚餐',day===2?'这面包还热着。':'热汤得趁热喝。',4],
- [1030,'prep','背上药箱',day===1?'肩带补得真好。':'旧肩带还能撑一阵。',3],
- [1050,'street','巡村 · 从晚灯出发','沿着老路，走一圈。',4],
- ...(quiet?[]:patients.flatMap(([m,x,name,hp,g,fee])=>[
- [m-6,'meet','发现伤者 · '+name,fee?['明早还得出摊呢。','我替你看摊，坐下吧。']:['我身上没带钱。','钱的事先放放。'],4],
- [m-3,'listen','听诊 · '+name,'深呼吸，再来一次。',4],
- [m,'heal','现场治疗 · '+name,'',5.5],
- [m+10,'after','治疗结束 · '+name,fee?'好了，试着动一动。':'明天我再来看你。',3],
- [m+17,'street','继续巡诊','',3]])),
- [1130,'street','走向喷泉','今晚轮到谁讲故事？',4],
- [1140,'square','喷泉广场 · 放下药箱','今天能不能换个人讲讲？',4],
- [1150,'square',company?'万奶奶给他留了座':'独自听水声',company?['先别讲，等教皇来了再讲。','上回那件事，后来呢？']:'这儿风好。',6],
- [1160,'square','坐满二十分钟 · 体力 +5',company?'好久没笑得这么开心了。':'等灯亮了再走。',4],
- [1200,'back','返回酒馆','该点灯了。',4],
- [1220,'light','点亮窗前的灯','今夜也给她留只杯子。',3],
- [1230,'bar','晚灯开门 · 售出两杯饮品','还早，进来坐。',4],
- [1235,'cup','米欧落座 · 免费清水',talk?['今天一件也没卖出去。','想说话，就把杯子翻过来。']:'今天想自己坐一会儿。',6],
- [1240,'chat',talk?'翻杯谈心 · 米欧':'安静陪坐',talk?['我怕有一天魔法又没了。','要我出主意，还是听你讲？']:'我给你添点水。',8],
- [1260,'officer','布莱克下班 · 售出第三杯',['还是给我留那张椅子？','靠墙那张，给你留着呢。'],5],
- [1320,'officer','布莱克坐满一小时 · 体力 +10','今晚街上还算太平。',4],
- [1350,'close','打烊 · 收杯对账','今晚的话就留在这儿。',4],
- [1365,'book','写明日回访',quiet?'今天没用上药，挺好。':'明天先去看那个学徒。',3],
- [1380,'sleep','夜间睡眠','晚安。',4],
- [1510,'sleep','梦里 · 妻子正在穿针引线','把药箱放下来吧，我给你缝。',5],
- [1740,'sleep','次日清晨','呼……',3],
- [1800,'sleep','一天结束','天亮了。',1]]
+function street(){
+ r(0,0,400,216,'#ffdfaa');r(0,90,400,50,'#769553')
+ for(let x=0;x<400;x+=24)tree(x,107)
+ for(let x of [0,310]){box(x,42,90,95,'#995736');r(x+5,55,80,44,'#543239')
+ for(let i=0;i<8;i++){r(x+12*i,36,12,26,i%2?cream:'#c55240');box(x+6+i*10,89-i%3,8,8,i%2?'#faba4c':'#cb4636')}
+ box(x-2,99,94,8,'#df9453')}
+ r(0,140,400,76,'#e5b87e');seed=4;for(let i=0;i<160;i++)r(rand(400),140+rand(76),5,2,'#d6a56b')
 }
-function position(path){
- let i=path.findIndex(a=>a[0]>t)
- if(i<=0)return path[i===0?0:path.length-1].slice(1)
- let [m,x,y]=path[i-1],[n,X,Y]=path[i],p=(t-m)/(n-m)
- return [Math.round(x+(X-x)*p),Math.round(y+(Y-y)*p)]
+function draw(id,f,x,y,s=2,solo=false,guestOnly=false){
+ const paired=['meet','listen','inject','chat'].includes(id)
+ let anchor=paired?(id==='inject'?36:id==='listen'?42:39):['eat','write','light','wipe','cup','pour'].includes(id)?53:64
+ pixels(spriteCtx,renderSprite(id,f,1,solo));c.imageSmoothingEnabled=false
+ if(guestOnly)c.drawImage(spriteCanvas,74,21,28,42,x-14*s,y-41*s,28*s,42*s)
+ else c.drawImage(spriteCanvas,Math.round(x-anchor*s),y-62*s,128*s,76*s)
 }
-
+function tag(x,y,label){
+ c.font='bold 11px sans-serif';c.textAlign='center';const w=Math.ceil(c.measureText(label).width/2)+6
+ box(x-w,y,w*2,16,ink);c.fillStyle=cream;c.fillText(label,x,y+12)
+}
+const hurtHP=31,patientX=200,range=46,stopX=patientX-range
+const detected=(x,hp)=>Math.abs(patientX-x)<=range&&hp<100
+const scenes=[]
+function add(place,id,seconds,start,end,who,line,rule,route=null){
+ const at=scenes.length?scenes[scenes.length-1].until:0
+ scenes.push({place,id,seconds,start,end,who,line,rule,route,at,until:at+seconds})
+}
+add(0,'eat',4,480,510,'Lyon','早饭刚吃完，街上就有人喊我。','早餐')
+add(0,'idle',3,510,511,'门外的邻居','医生，卖苹果的师傅从梯子上摔下来了！','听到求助，带上药箱')
+add(1,'walk',4,511,516,'Lyon','我出了家门，顺着街往集市走。','沿街寻找伤者',[[56,67],[56,96],[116,96]])
+add(1,'rush',2,516,517,'Lyon','我看见他了，就在苹果摊旁边。','提箱赶路',[[116,96],[stopX,96]])
+if(detected(stopX,hurtHP)){
+ add(1,'meet',3,517,518,'摊主','我去扶那块招牌，脚下一滑就摔了。','进入视野 · HP 31 / 100，停下脚步')
+ add(1,'listen',4,518,522,'Lyon','先坐稳了。慢慢吸口气，我听听。','发现伤者，开始听诊')
+ add(1,'inject',5.5,522,525,'摊主','您管这叫打一小针？','治疗中')
+ add(1,'bye',4,525,526,'Lyon','这下可别再爬梯子了。晚上来酒馆坐坐？','HP 100 / 100 · 治疗完成')
+}
+add(1,'walk',6,1060,1140,'Lyon','傍晚，我巡完街，过了桥，去给酒馆开门。','巡街结束，过桥去酒馆',[[stopX,96],[341,96],[341,67]])
+add(2,'light',3,1140,1142,'Lyon','灯刚点上，摊主就拎着一袋苹果进来了。','抵达酒馆，点灯开门')
+add(2,'pour',4,1142,1144,'摊主','给我来杯水吧。早上那一跤，让大伙儿看笑话了。','摊主进门，倒水招待')
+add(2,'chat',4,1144,1148,'Lyon','哪儿啊。你摔下来的时候，整条街都在帮你喊医生。','坐下来听摊主说话')
+add(2,'chat',4,1148,1150,'摊主','那这一袋可不够分。明儿我再送一筐来。','摊主放松下来')
+add(2,'chat',4,1150,1153,'邻桌的街坊','行，明天我们帮你挂招牌，你就在底下分苹果！','街坊们加入闲聊')
+const end=scenes.at(-1).until,slider=$('input'),play=$('#play'),tabs=[...document.querySelectorAll('nav button')]
+slider.max=end
+let t=0,run=true,last=performance.now(),index=0
 function frame(){
- const list=schedule(),i=list.filter(a=>a[0]<=t).length-1,[m,k,title,line,seconds]=list[i]
- const p=(t-m)/((list[i+1]?.[0]||1801)-m),step=Math.floor(p*seconds*4)%2
- const msg=Array.isArray(line)?line[+(p>=.5)]:line
- const events=quiet?[]:patients,done=events.filter(e=>t>=e[0]+10)
- if(k==='square')square(p,msg)
- else if(['morning','bar','cup','chat','officer','light','close'].includes(k))tavern(k,p,msg)
- else if(k==='think'){indoor('book',p,'');closeup('think',p);bubble(200,31,msg)}
- else if(['wake','eat','prep','guest','sleep','book'].includes(k)){
-  indoor(k,p,msg)
- }else{
-  map(t);inside=false
-  const path=[[780,56,70],[790,56,92],[830,130,92],[873,130,92],[895,200,92],[900,200,104],[957,200,104],[960,200,92],[985,56,92],[990,56,70],[1050,56,70],[1055,56,92],
-  ...events.flatMap(([m,h])=>[[m-6,h-13,92],[m+16,h-13,92]]),
-  [1126,341,92],[1132,341,171],[1140,180,171],[1200,180,171],[1210,56,171],[1220,56,70]]
-  let [x,y]=position(path),sx=x
-  if(k==='visit'){actor(144,92-(p>.5?step*4:0),1,step,1);if(p>.5)sx=144}
-  if(k==='fun'){
-   if(cat){box(211,99,9,5,'#d97e39');r(211,96,2,4,ink);r(216,96,2,4,ink);r(220,96-step,2,6,'#d97e39')}
-   else actor(214,104,2,0,1)
-   if(p<.5)sx=214
-  }
-  for(let [a,h,name,hp,g,fee] of events)if(t>=a-18&&t<a+17){
-   actor(h,92,fee?1:2,0,1)
-   if(t<a){r(h-1,69,2,4,'#ff6248');r(h-1,74,2,1,'#ff6248');if(k==='meet'&&p<.5)sx=h}
-  }
-  if(k==='meet'||k==='listen'){
-   closeup(k,p,false,{fee:m<1090?1:0});bubble(200,31,msg)
-  }else if(k==='heal'){
-   let [,,,hp,gain,fee]=events.find(e=>e[0]===m)
-   treatment({hp,gain,fee},p)
-  }else{if(['after','fun','visit'].includes(k))actor(x,y,0,0,1)
-   else{c.save();c.translate(x,y);c.scale(k==='back'||t>=1132?-.5:.5,.5);pose('walk',p*seconds/1.4);c.restore()}
-   bubble(sx,y-26,msg)}
- }
- let clock=Math.floor(t)%1440
- $('time').textContent=(t>=1440?'次日 ':'')+String(Math.floor(clock/60)).padStart(2,'0')+':'+String(clock%60).padStart(2,'0')
- $('#seek').value=t
- $('#status').textContent=title+(k==='heal'?'　'+Math.floor(p*100)+'%':'')
- const sold=t>=1260?3:t>=1230?2:0,deep=t>=1260&&talk
- const energy=70+10*(t>=780)-15*(t>=1050)-5*done.length+5*(t>=1160)-3*deep+30*(t>=1800)
- const cost=30+sold+done.reduce((s,e)=>s+e[5],0)
- const record=done.map(e=>e[2]+' '+e[3]+' → '+(e[3]+e[4])+(e[5]?' 收 1 币':' 免费，明日回访'))
- if(t>=1160&&company)record.push('Lyon 对万奶奶好感 +2')
- if(t>=1260)record.push(deep?'米欧心情 +8，对 Lyon 好感 +3':'米欧安静休息，体力 +3')
- $('#record').textContent=record.join('　·　')||(quiet?'平安夜巡':'今日暂无出诊记录')
- $('#stats').textContent='健康 '+(t>=1800?59.3:60)+'　体力 '+energy+'　饱腹 '+(70+10*((t>=430)+(t>=720)+(t>=1030))-25*(t>=1800))+'　心情 '+(60+2*(t>=900)+5*(company&&t>=1160))+'　资金 '+cost+' 币　对万奶奶好感 '+(50+2*(company&&t>=1160))+'　药包 '+(3-done.length)+'　饮品 '+(6-sold)
- $('#play').textContent=run?'暂停':t>=1800?'重播':'播放'
+ index=scenes.findIndex(s=>t<s.until);if(index<0)index=scenes.length-1
+ const s=scenes[index],{place,id,route,rule}=s,p=(t-s.at)/s.seconds,f=Math.min(39,Math.floor(p*40)),minute=Math.floor(s.start+(s.end-s.start)*p)
+ if(route){
+ map(minute)
+ tag(56,3,'家');tag(200,21,'集市');tag(341,3,'酒馆')
+ box(333,30,16,11,cream);box(336,27,9,12,'#efa642');r(336,27,9,3,cream)
+ let n=p*(route.length-1),j=Math.min(route.length-2,Math.floor(n)),[x,y]=route[j].map((v,k)=>Math.round(v+(route[j+1][k]-v)*(n-j)))
+ if(minute<600){draw('meet',0,patientX,96,1,false,true);box(185,49,30,3,ink);r(185,49,9,3,'#fc685d')}
+ draw(id,Math.floor((t-s.at)*25)%40,x,y,1,true);r(x-4,y-51,9,3,cream);r(x-2,y-48,5,2,cream)
+ }else if(place===0){home();draw(id,f,195,174)}
+ else if(place===1){street();draw(id,f,id==='inject'?140:150,173);if(id==='bye')draw('meet',0,254,173,2,false,true)}
+ else{tavern();if(id==="chat"){c.save();c.translate(400,0);c.scale(-1,1);draw("meet",0,48,182,1,false,true);c.restore();draw("meet",0,350,182,1,false,true)}if(id==='pour')draw('meet',0,254,169,2,false,true);draw(id,f,id==='light'?189:156,169)}
+ $('time').textContent=[Math.floor(minute/60),minute%60].map(v=>String(v).padStart(2,'0')).join(':')
+ tabs.forEach((el,i)=>el.classList.toggle('on',place===i))
+ $('aside').textContent=moves.find(m=>m[0]===id)[1]+'　·　'+rule+(id==='inject'?'　HP '+Math.round(31+69*Math.min(1,Math.max(0,(f-2)/36)))+' / 100':'')
+ $('p b').textContent=s.who;$('#line').textContent=s.line;slider.value=t
+ $('small').textContent=Math.floor(t)+' / '+Math.ceil(end)+' s';play.textContent=t===end?'再看一次':run?'暂停':'继续'
 }
-let last=performance.now()
-function jump(n,playing){t=n;run=playing;last=performance.now();frame()}
-$('#seek').oninput=e=>jump(+e.target.value,false)
-$('#play').onclick=()=>jump(t>=1800?360:t,!run)
-$('#speed').onclick=e=>{v=v===4?1:v*2;e.target.textContent=v+'×'}
-$('#mode').onchange=e=>{quiet=!!e.target.selectedIndex;jump(1050,true)}
-$('#roll').onclick=()=>{day=(day+1+Math.floor(Math.random()*3))%4;cat=Math.random()<.5;jump(360,true)}
-$('#shot').onclick=()=>{quiet=false;$('#mode').selectedIndex=0;jump(t>=1070&&t<1105?1105:1070,true)}
-$('#square').onclick=()=>jump(1140,true)
-$('#bar').onclick=()=>jump(1230,true)
-$('#cup').onclick=e=>{talk=!talk;e.target.textContent=talk?'米欧 · 翻杯谈心':'米欧 · 安静坐坐';jump(1235,true)}
-$('#comp').onclick=e=>{company=!company;e.target.textContent=company?'广场 · 有人陪':'广场 · 独坐';jump(1140,true)}
-$('#next').onclick=()=>jump(schedule().find(a=>a[0]>t)?.[0]||360,false)
-function tick(now){
- const dt=Math.min(.15,(now-last)/1000);last=now
- if(preview||!run||document.hidden)return
- const list=schedule(),i=list.filter(a=>a[0]<=t).length-1,[m,k,,,duration]=list[i],end=list[i+1]?.[0]||1800
- t=Math.min(end,t+(end-m)*dt*(k==='heal'?1:v)/duration)
- if(t>=1800)run=false
- frame()
-}
-frame()
-setInterval(()=>tick(performance.now()),33)
-
-const names=moves.map(m=>m[1])
-let preview=false,chosen=-1,clockMs=0,frozen=false
-function sample(target,i){
- const [id,label,duration]=moves[i],out=target.getContext('2d')
- pixels(spriteCtx,renderSprite(id,Math.floor(clockMs/(duration*25))%40,id==='idle'?0:1))
- out.imageSmoothingEnabled=false;out.fillStyle='#eee9db';out.fillRect(0,0,384,228);out.drawImage(spriteCanvas,0,0,384,228)
-}
-function gallery(){
- if(chosen<0)tiles.forEach((el,i)=>sample(el,i))
- else sample($('#big'),chosen)
-}
-function choose(i){
- chosen=i;clockMs=0;$('#grid').hidden=i>=0;$('#focus').hidden=i<0
- $('#label').textContent=names[i]||'全部动作';gallery()
-}
-const tiles=names.map((name,i)=>{
- let button=document.createElement('button'),tile=document.createElement('canvas')
- tile.width=384;tile.height=228;button.append(tile,name);button.onclick=()=>choose(i);$('#grid').append(button);return tile
-})
-function toggle(){
- preview=!preview;$('#daily').hidden=preview;$('#poses').hidden=!preview
- $('#open').textContent=preview?'返回小镇':'动作预览'
- if(preview)choose(-1)
- else{last=performance.now();frame()}
-}
-$('#open').onclick=toggle
-$('#all').onclick=()=>choose(-1)
-$('#freeze').onclick=()=>{frozen=!frozen;$('#freeze').textContent=frozen?'继续':'暂停动作'}
-$('#previous').onclick=()=>choose((chosen+names.length-1)%names.length)
-$('#forward').onclick=()=>choose((chosen+1)%names.length)
-if(location.hash==='#actions')toggle()
-setInterval(()=>{if(preview&&!document.hidden&&!frozen){clockMs+=50;gallery()}},50)
+function jump(v,r=true){t=v;run=r;last=performance.now();frame()}
+tabs.forEach((el,i)=>el.onclick=()=>jump(scenes.find(s=>s.place===i).at))
+play.onclick=()=>t===end?jump(0):jump(t,!run)
+$('#again').onclick=()=>jump(0)
+$('#next').onclick=()=>jump(scenes[index+1]?.at??0)
+slider.oninput=()=>jump(+slider.value,false)
+function tick(now){if(run&&now-last>=33){jump(Math.min(end,t+Math.min(.12,(now-last)/1000)));if(t===end)jump(end,false)}requestAnimationFrame(tick)}
+frame();requestAnimationFrame(tick)
 </script></html>
